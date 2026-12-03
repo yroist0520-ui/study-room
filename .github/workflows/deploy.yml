@@ -44,6 +44,12 @@ jobs:
           # 资源路径、路由 basename、Service Worker scope、manifest
           # 都必须跟随这个基路径，否则 PWA 与深层路由都会失效。
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          # Supabase 公钥从 Repository Variables 读取，绝不硬编码在仓库里。
+          # 这两个值本来就会出现在前端 bundle 中（由 RLS 承担安全边界），
+          # 因此用 variables 即可；真正的密钥（service_role / 数据库密码）
+          # 永远不进入前端与构建环境。
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Setup Pages
