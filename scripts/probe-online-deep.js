@@ -24,7 +24,8 @@ check('Service Worker 已注册', Boolean(sw), sw?.scope ?? 'none')
 // manifest 可访问
 let manifestOk = false
 try {
-  const res = await fetch('/manifest.webmanifest')
+  const href = document.querySelector('link[rel="manifest"]')?.getAttribute('href') || '/manifest.webmanifest'
+  const res = await fetch(href)
   const data = await res.json()
   manifestOk = res.ok && data.name === 'STUDY ROOM'
 } catch (e) {}
