@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    STUDY ROOM 应用图标源文件。
+    设计：暖纸色底 + 墨色拱门（安静的阅读室意象），不包含任何第三方品牌符号。
+    512x512 为基准尺寸，导出脚本据此生成各尺寸 PNG。
+  -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbfaf7" />
+      <stop offset="100%" stop-color="#f2f1ec" />
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f312d" />
+      <stop offset="100%" stop-color="#1c1e1b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#paper)" />
+
+  <!-- 拱门：代表安静的空间 -->
+  <path
+    d="M256 108 C336 108 396 172 396 254 L396 404 L116 404 L116 254 C116 172 176 108 256 108 Z"
+    fill="url(#ink)"
+  />
+
+  <!-- 拱门内的暖光：与外拱对称的内拱 -->
+  <path
+    d="M256 150 C312 150 354 198 354 258 L354 366 L158 366 L158 258 C158 198 200 150 256 150 Z"
+    fill="#f7f6f2"
+  />
+
+  <!-- 桌面：专注的暗示 -->
+  <rect x="196" y="318" width="120" height="8" rx="4" fill="#222321" />
+
+  <!-- 台灯：居中的小灯罩 + 灯柱 -->
+  <path d="M238 300 L274 300 L266 268 L246 268 Z" fill="#222321" opacity="0.9" />
+  <rect x="252" y="300" width="8" height="18" rx="3" fill="#222321" opacity="0.9" />
+
+  <!-- 地平线 -->
+  <rect x="140" y="404" width="232" height="7" rx="3.5" fill="#222321" opacity="0.35" />
+</svg>

@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* 本地衬线字体：字体加载失败时回退到系统衬线，不影响页面显示。 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* 统一设计变量：第二阶段首页使用，后续页面可复用。 */
+@theme {
+  --color-paper: #f7f6f2;
+  --color-ink: #222321;
+  --color-muted: #888780;
+  --color-surface: #eeede8;
+  --color-line: #e5e3dc;
+  --color-accent: #7c8478;
+  /* 卡片背景：比纸面略亮一档，让卡片在浅色模式下自然浮起。 */
+  --color-card: #ffffff;
+
+  --font-editorial: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', serif;
+  --font-cn-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------- 深色主题
+   通过 data-theme="dark" 覆盖设计变量，页面结构与组件代码完全不用改动。
+   颜色取值保持低对比的暖灰，避免纯黑纯白造成的高对比眩光。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-paper: #1b1c1a;
+  --color-ink: #ecebe6;
+  --color-muted: #9b9a93;
+  --color-surface: #242521;
+  --color-line: #35362f;
+  --color-accent: #9aa396;
+  --color-card: #20211e;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper, #f7f6f2);
+  color: var(--color-ink, #222321);
+  font-family: var(--font-ui);
+  min-height: 100%;
+  /* 禁止整页橡皮筋回弹，避免 iOS Safari 上「拉一下就露出白底」。 */
+  overscroll-behavior-y: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* 移动端浏览器地址栏展开/收起时，视口高度会变化，锁定可避免抖动。 */
+  height: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------------------------------------------------------------- 动态视口高度
+   dvh（dynamic viewport height）会随地址栏展开/收起实时变化，
+   是移动端沉浸式布局的正确单位。老浏览器不支持 dvh 时回退到 vh。 */
+@supports not (height: 100dvh) {
+  .min-h-dvh {
+    min-height: 100vh;
+  }
+
+  .h-dvh {
+    height: 100vh;
+  }
+}
+
+/* ---------------------------------------------------------------- 安全区适配
+   刘海屏（顶部）、Home Indicator（底部）、横屏时的左右缺口。
+   env() 在不支持的浏览器上会解析为 0，不会产生额外空白。 */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.safe-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* 同时处理四方向，用于全幅沉浸布局。 */
+.safe-all {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ---------------------------------------------------------------- 触控
+   iOS Safari 上给可点击元素加 -webkit-touch-callout:none，
+   长按不会弹出系统菜单；同时保证最小 44pt 的触控热区。 */
+.tap-target {
+  -webkit-touch-callout: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+#about {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 用户在设置中显式选择「减少动效」时生效。
+   与系统偏好分开：系统没开，但用户自己开了，也要真的关掉动画。 */
+:root[data-reduce-motion='true'] {
+  scroll-behavior: auto;
+}
+
+:root[data-reduce-motion='true'] *,
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

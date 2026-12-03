@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      viewport-fit=cover 让页面延伸到刘海屏与 Home Indicator 区域，
+      配合 CSS 的 env(safe-area-inset-*) 使用。
+      interactive-widget=resizes-content 保证软键盘弹出时视口正确收缩。
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
+    <title>STUDY ROOM</title>
+    <meta
+      name="description"
+      content="Find your quiet place. A little space for focus, reflection and growth."
+    />
+
+    <!-- ---------- PWA ---------- -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- ---------- 图标 ---------- -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/pwa/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/pwa/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/pwa/apple-touch-icon-180.png" />
+
+    <!-- ---------- iOS 主屏幕 ---------- -->
+    <!-- apple-mobile-web-app-capable 让 iOS 用独立应用方式运行（无 Safari 地址栏） -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Study Room" />
+    <!--
+      iOS 启动画面：指定启动图时，Safari 会缓存这张图作为启动画面。
+      竖屏与横屏分别指定，背景色与主题色保持一致。
+    -->
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-1290x2796.png"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-1179x2556.png"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-1284x2778.png"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-1170x2532.png"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-1125x2436.png"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/icons/pwa/splash-828x1792.png"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
