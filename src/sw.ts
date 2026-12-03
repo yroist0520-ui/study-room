@@ -32,6 +32,24 @@ import { VIDEO_CACHE_NAME, toVideoCacheKey } from '@/features/sync/services/vide
 
 declare const self: ServiceWorkerGlobalScope
 
+/** 构建期注入的部署基路径，由 vite.config.ts 的 define 提供。 */
+declare const __WB_BASE_PATH__: string
+
+/**
+ * 去掉部署基路径，得到站点内的相对路径。
+ *
+ * 应用可能部署在子路径（如 GitHub Pages 的 /study-room/），
+ * 此时 url.pathname 是 `/study-room/scenes/x.jpg`，
+ * 直接用 startsWith('/scenes/') 判断会全部失配，图片与视频缓存就形同虚设。
+ */
+function stripBase(pathname: string): string {
+  const base = __WB_BASE_PATH__ || '/'
+  if (base === '/') return pathname
+  if (pathname === base.slice(0, -1)) return '/'
+  if (pathname.startsWith(base)) return `/${pathname.slice(base.length)}`
+  return pathname
+}
+
 // ---------------------------------------------------------------- 缓存版本
 /**
  * 预缓存清单。
@@ -157,11 +175,11 @@ registerRoute(
  *   否则会与第八阶段的 Sync 模块产生两套数据源。
  */
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/auth/v1/'),
+  ({ url }) => url.origin === self.location.origin && stripBase(url.pathname).startsWith('/auth/v1/'),
   new NetworkOnly(),
 )
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/rest/v1/'),
+  ({ url }) => url.origin === self.location.origin && stripBase(url.pathname).startsWith('/rest/v1/'),
   new NetworkOnly(),
 )
 
@@ -180,7 +198,7 @@ registerRoute(
   ({ request, url }) =>
     request.destination === 'image' &&
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/scenes/') || url.pathname.startsWith('/media/scenes/')),
+    (stripBase(url.pathname).startsWith('/scenes/') || stripBase(url.pathname).startsWith('/media/scenes/')),
   new CacheFirst({
     cacheName: IMAGE_CACHE,
     plugins: [
@@ -218,7 +236,7 @@ registerRoute(
   ({ request, url }) =>
     request.destination === 'video' &&
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/scenes/') || url.pathname.startsWith('/media/scenes/')),
+    (stripBase(url.pathname).startsWith('/scenes/') || stripBase(url.pathname).startsWith('/media/scenes/')),
   async ({ request, url }) => {
     // 只有用户主动缓存过的视频才走缓存分支。
     // 用 caches.has 而不是 caches.open —— open 会创建分区，
@@ -252,7 +270,7 @@ registerRoute(
   ({ request, url }) =>
     request.destination === 'image' &&
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/companions/') || url.pathname.startsWith('/media/companions/')),
+    (stripBase(url.pathname).startsWith('/companions/') || stripBase(url.pathname).startsWith('/media/companions/')),
   new CacheFirst({
     cacheName: COMPANION_CACHE,
     plugins: [
@@ -274,7 +292,7 @@ registerRoute(
 registerRoute(
   ({ url }) =>
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/')),
+    (stripBase(url.pathname).startsWith('/fonts/') || stripBase(url.pathname).startsWith('/icons/')),
   new StaleWhileRevalidate({
     cacheName: `${RUNTIME_CACHE}-static`,
     plugins: [

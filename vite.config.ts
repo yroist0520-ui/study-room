@@ -1,6 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import { execSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -54,14 +56,40 @@ function buildVersionInfo() {
 export default defineConfig(() => {
   const versionInfo = buildVersionInfo()
 
+  // 部署基路径：GitHub Pages 项目站点是 /<repo>/，自定义域名根部署是 /。
+  // 由环境变量 VITE_BASE_PATH 决定，缺省为根路径。
+  const rawBase = process.env.VITE_BASE_PATH?.trim() || '/'
+  const base = rawBase.startsWith('/') ? rawBase : `/${rawBase}`
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`
+
   return {
+    // 资源、路由与 Service Worker 都必须跟随同一个基路径。
+    base: normalizedBase,
     define: {
       __APP_VERSION__: JSON.stringify(versionInfo.version),
       __BUILD_COMMIT__: JSON.stringify(versionInfo.commit),
       __BUILD_BRANCH__: JSON.stringify(versionInfo.branch),
       __BUILD_TIME__: JSON.stringify(versionInfo.builtAt),
+      __WB_BASE_PATH__: JSON.stringify(normalizedBase),
     },
     plugins: [
+      // 把部署基路径注入到 404.html。
+      // GitHub Pages 返回 404.html 时地址栏仍是用户请求的深层路径，
+      // 运行时无法推导站点根目录，只能在构建期写入。
+      // 注意：public/ 下的文件不经过 transformIndexHtml，必须在 writeBundle 里改写。
+      {
+        name: 'study-room-404-base',
+        apply: 'build',
+        enforce: 'post',
+        writeBundle(options) {
+          const outDir = options.dir ?? 'dist'
+          const target = path.resolve(outDir, '404.html')
+          if (!existsSync(target)) return
+          const html = readFileSync(target, 'utf8')
+          if (!html.includes('__BASE_URL__')) return
+          writeFileSync(target, html.replace(/__BASE_URL__/g, normalizedBase), 'utf8')
+        },
+      },
       // 把版本信息写入 dist/version.json，方便部署后快速确认线上版本。
       {
         name: 'study-room-version-info',
@@ -97,15 +125,17 @@ export default defineConfig(() => {
         injectRegister: false, // 自行注册，便于控制更新提示时机。
 
         manifest: {
-          id: '/',
+          // start_url / scope / id 跟随部署基路径：
+          // 部署在子路径时若写死 '/'，安装到主屏后启动会跳到站点根目录而不是应用。
+          id: normalizedBase,
           name: 'STUDY ROOM',
           short_name: 'Study Room',
           description:
             'Find your quiet place. A little space for focus, reflection and growth.',
           lang: 'zh-CN',
           dir: 'ltr',
-          start_url: '/',
-          scope: '/',
+          start_url: normalizedBase,
+          scope: normalizedBase,
           display: 'standalone',
           orientation: 'any',
           theme_color: '#F7F6F2',
@@ -143,21 +173,21 @@ export default defineConfig(() => {
               name: '开始学习',
               short_name: '学习',
               description: '直接进入沉浸式自习室',
-              url: '/room/private',
+              url: `${normalizedBase}room/private`,
               icons: [{ src: '/icons/pwa/icon-192.png', sizes: '192x192' }],
             },
             {
               name: '学习任务',
               short_name: '任务',
               description: '查看与创建学习任务',
-              url: '/study/tasks',
+              url: `${normalizedBase}study/tasks`,
               icons: [{ src: '/icons/pwa/icon-192.png', sizes: '192x192' }],
             },
             {
               name: '个人中心',
               short_name: '我的',
               description: '同步状态与个人偏好',
-              url: '/profile',
+              url: `${normalizedBase}profile`,
               icons: [{ src: '/icons/pwa/icon-192.png', sizes: '192x192' }],
             },
           ],

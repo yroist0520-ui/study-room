@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePwaStore } from '@/stores/pwaStore'
+import { BASE_PATH, withBase } from '@/config/basePath'
 
 /**
  * PWA 运行时：Service Worker 注册、更新提示、安装引导、网络状态。
@@ -94,9 +95,11 @@ export function usePwaRuntime(): void {
 
     const register = async () => {
       try {
-        const registration = await navigator.serviceWorker.register('/sw.js', {
+        // 注册路径与 scope 都跟随部署基路径：
+        // 部署在子路径（如 /study-room/）时，写死 '/sw.js' 会注册到错误的 scope。
+        const registration = await navigator.serviceWorker.register(withBase('sw.js'), {
           type: 'classic',
-          scope: '/',
+          scope: BASE_PATH,
         })
         if (cancelled) return
 
