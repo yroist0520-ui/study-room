@@ -73,6 +73,22 @@ export default defineConfig(() => {
       __WB_BASE_PATH__: JSON.stringify(normalizedBase),
     },
     plugins: [
+      // 移除 Vite 默认注入的 crossorigin 属性。
+      // 原因：带 crossorigin 的模块脚本会发送 Origin 头；部分反向代理
+      // （如当前部署平台）要求每个请求都携带访问码，Origin 请求会被 403 拒绝，
+      // 导致模块脚本与预加载全部失败，页面卡在加载态。
+      // 本项目资源与页面同源，不需要 CORS 模式。
+      {
+        name: 'study-room-strip-crossorigin',
+        apply: 'build',
+        enforce: 'post',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html) {
+            return html.replace(/ crossorigin(?=[\s>])/g, '')
+          },
+        },
+      },
       // 把部署基路径注入到 404.html。
       // GitHub Pages 返回 404.html 时地址栏仍是用户请求的深层路径，
       // 运行时无法推导站点根目录，只能在构建期写入。
@@ -220,8 +236,15 @@ export default defineConfig(() => {
       },
     },
     server: {
-      host: '127.0.0.1',
+      // 监听所有网卡，供部署平台的反向代理访问。
+      host: '0.0.0.0',
       port: 5173,
+      // 部署平台的域名不在 localhost 白名单里，需要放行 Host 头校验。
+      allowedHosts: true,
+    },
+    preview: {
+      host: '0.0.0.0',
+      allowedHosts: true,
     },
     build: {
       rollupOptions: {
