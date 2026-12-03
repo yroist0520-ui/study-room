@@ -23,7 +23,8 @@ export interface Scene {
   isDemo: true
   /** ready = 已配置本地图片；pending-replacement = 等待替换素材 */
   assetStatus: 'ready' | 'pending-replacement'
-  sourceUrl: string
+  /** 素材来源说明；本地实景素材可不填 */
+  sourceUrl?: string
   /** 主视觉用的场景标签 */
   sceneLabel?: string
   timeLabel?: string

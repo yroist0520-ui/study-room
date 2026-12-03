@@ -10,7 +10,7 @@ interface GuardSectionProps {
 export function GuardSection({ title, description, children }: GuardSectionProps) {
   return (
     <section className="border-t border-line pt-6">
-      <h2 className="font-editorial text-2xl leading-none text-ink">{title}</h2>
+      <h2 className="font-cn-serif text-2xl leading-none text-ink">{title}</h2>
       {description && <p className="mt-2 text-xs leading-5 text-muted">{description}</p>}
       <div className="mt-5">{children}</div>
     </section>

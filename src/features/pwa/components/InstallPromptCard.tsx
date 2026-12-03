@@ -46,12 +46,12 @@ export function InstallPromptCard({ className = '' }: InstallPromptCardProps) {
 
   return (
     <section
-      className={`border border-line bg-surface/70 p-5 ${className}`}
+      className={`rounded-2xl border border-line bg-card p-5 shadow-soft ${className}`}
       aria-labelledby="install-prompt-title"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 id="install-prompt-title" className="font-editorial text-xl leading-tight text-ink">
+          <h2 id="install-prompt-title" className="font-cn-serif text-xl font-semibold leading-tight text-ink">
             安装到主屏幕
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -74,7 +74,7 @@ export function InstallPromptCard({ className = '' }: InstallPromptCardProps) {
             type="button"
             onClick={handleNativeInstall}
             disabled={installing || !nativeAvailable}
-            className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-paper transition-opacity disabled:opacity-50"
+            className="press inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-50"
           >
             <PlusSquare className="h-4 w-4" aria-hidden="true" />
             {installing ? '正在安装…' : '安装应用'}
@@ -90,7 +90,7 @@ export function InstallPromptCard({ className = '' }: InstallPromptCardProps) {
       {showIosGuide && (
         <ol className="mt-4 space-y-2.5 text-xs leading-relaxed text-ink/80">
           <li className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line bg-paper">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-accent-deep">
               <Share className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             在 Safari 底部点击
@@ -98,14 +98,14 @@ export function InstallPromptCard({ className = '' }: InstallPromptCardProps) {
             按钮
           </li>
           <li className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line bg-paper text-[11px] font-semibold">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-[11px] font-semibold text-accent-deep">
               +
             </span>
             在菜单中选择
             <strong className="font-semibold">添加到主屏幕</strong>
           </li>
           <li className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line bg-paper text-[11px] font-semibold">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage text-[11px] font-semibold text-accent-deep">
               3
             </span>
             确认名称后点

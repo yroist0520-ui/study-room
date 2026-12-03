@@ -69,10 +69,10 @@ export function GuardPage() {
   }, [scopeId])
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Study Guard</p>
-      <h1 className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl">Study Guard</h1>
-      <p className="mt-4 font-editorial text-xl italic text-ink">A gentle companion for your focus.</p>
+    <div className="mx-auto w-full max-w-3xl fade-in">
+      <p className="text-xs text-accent">监督官</p>
+      <h1 className="mt-3 font-cn-serif text-5xl leading-none text-ink sm:text-6xl">监督官</h1>
+      <p className="mt-4 font-cn-serif text-xl text-ink">做你专注时的温柔伙伴。</p>
       <p className="mt-1 text-sm text-muted">温柔地陪伴你保持专注。</p>
 
       <div className="mt-10 space-y-10">
@@ -80,7 +80,7 @@ export function GuardPage() {
           title="总开关"
           description="关闭后不再进行任何检测与提醒，摄像头辅助会立即释放。学习计时器不受影响。"
         >
-          <div className="flex items-center justify-between gap-4 border border-line p-4">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-card p-4 shadow-soft">
             <span className="text-sm text-ink">{enabled ? '监督官已开启' : '监督官已关闭'}</span>
             <button
               type="button"
@@ -134,8 +134,8 @@ export function GuardPage() {
                   aria-pressed={reminderInterval === minutes}
                   onClick={() => void setReminderInterval(minutes)}
                   disabled={!enabled}
-                  className={`min-h-[44px] min-w-[64px] border px-3 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40 ${
-                    reminderInterval === minutes ? 'border-accent bg-surface text-ink' : 'border-line text-muted'
+                  className={`min-h-[44px] min-w-[64px] rounded-full border px-4 text-xs transition-colors press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40 ${
+                    reminderInterval === minutes ? 'border-accent bg-sage text-accent-deep' : 'border-line text-muted hover:border-accent hover:text-ink'
                   }`}
                 >
                   {minutes} 分钟
@@ -156,7 +156,7 @@ export function GuardPage() {
                 <button
                   type="button"
                   onClick={resume}
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-ink px-4 text-[11px] uppercase tracking-[0.16em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   立即恢复
@@ -174,7 +174,7 @@ export function GuardPage() {
                     type="button"
                     onClick={() => pauseFor(minutes)}
                     disabled={!enabled}
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-line px-4 text-[11px] uppercase tracking-[0.16em] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-5 text-sm text-ink transition-colors hover:border-accent hover:bg-sage press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
                   >
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                     暂停 {minutes} 分钟

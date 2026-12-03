@@ -108,12 +108,12 @@ export function ExplorePage() {
     <main className="mx-auto w-full max-w-[1440px] px-5 pb-28 pt-10 sm:px-8 sm:pt-14 lg:px-12">
       {/* 页头 */}
       <header className="border-b border-line pb-6">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Spaces</p>
-        <h1 className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl">
-          Explore spaces.
+        <p className="text-xs font-medium text-accent-deep">场景</p>
+        <h1 className="mt-3 font-cn-serif text-4xl leading-tight text-ink sm:text-5xl">
+          挑一个想待的地方
         </h1>
-        <p className="mt-4 max-w-2xl font-editorial text-lg italic text-muted">
-          Find a place that matches the way you want to work today.
+        <p className="mt-4 max-w-2xl text-sm text-muted sm:text-base">
+          选一个此刻心情相符的空间，慢慢进入专注。
         </p>
       </header>
 
@@ -124,7 +124,7 @@ export function ExplorePage() {
         </label>
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             aria-hidden="true"
           />
           <input
@@ -133,14 +133,14 @@ export function ExplorePage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索场景名称、氛围或标签…"
-            className="w-full border border-line bg-surface/60 py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted focus-visible:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="w-full rounded-lg border border-line bg-card py-3 pl-11 pr-11 text-sm text-ink shadow-soft placeholder:text-muted focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="清除搜索"
-              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+              className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -151,11 +151,7 @@ export function ExplorePage() {
       {/* 集合 + 分类筛选 */}
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="场景集合">
-          <FilterChip
-            active={collection === 'all'}
-            onClick={() => setCollection('all')}
-            icon={<span className="sr-only">全部</span>}
-          >
+          <FilterChip active={collection === 'all'} onClick={() => setCollection('all')}>
             全部场景
           </FilterChip>
           <FilterChip
@@ -188,8 +184,8 @@ export function ExplorePage() {
 
       {/* 结果计数与清空筛选 */}
       <div className="mt-6 flex items-center justify-between border-b border-line pb-3">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-muted" aria-live="polite">
-          {filteredScenes.length} / {studyScenes.length} spaces
+        <p className="text-xs text-muted" aria-live="polite">
+          共 {filteredScenes.length} / {studyScenes.length} 个场景
         </p>
         {hasFilter && (
           <button
@@ -199,15 +195,15 @@ export function ExplorePage() {
               setCategory('all')
               setCollection('all')
             }}
-            className="text-[10px] uppercase tracking-[0.18em] text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:text-ink"
+            className="text-xs text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:text-ink"
           >
-            Reset filters
+            清除筛选
           </button>
         )}
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 border border-line bg-surface px-4 py-3 text-xs text-ink">
+        <p role="alert" className="mt-4 rounded-lg border border-line bg-blush px-4 py-3 text-xs text-ink">
           {error}
         </p>
       )}
@@ -226,8 +222,8 @@ export function ExplorePage() {
           ))}
         </div>
       ) : (
-        <div className="mt-16 border border-line px-6 py-16 text-center">
-          <p className="font-editorial text-3xl text-ink">Nothing here yet.</p>
+        <div className="mt-16 rounded-2xl border border-line bg-card px-6 py-16 text-center shadow-soft">
+          <p className="font-cn-serif text-3xl text-ink">这里还是空的</p>
           <p className="mx-auto mt-3 max-w-md text-sm text-muted">
             {collection === 'favorites'
               ? '你还没有收藏任何场景。点击卡片右上角的心形按钮，把喜欢的空间存起来。'
@@ -242,16 +238,14 @@ export function ExplorePage() {
               setCategory('all')
               setCollection('all')
             }}
-            className="mt-6 border border-ink px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="press mt-6 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Reset filters
+            清除筛选
           </button>
         </div>
       )}
 
-      <p className="mt-10 text-[10px] uppercase tracking-[0.2em] text-muted">
-        Demonstration scenes · imagery from Unsplash
-      </p>
+      <p className="mt-10 text-xs text-muted">示例场景 · 图片均为演示素材（来自 Unsplash）</p>
     </main>
   )
 }
@@ -270,10 +264,10 @@ function FilterChip({ active, onClick, children, icon }: FilterChipProps) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`press inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         active
-          ? 'border-ink bg-ink text-paper'
-          : 'border-line text-muted hover:border-ink hover:text-ink'
+          ? 'border-accent bg-accent text-white'
+          : 'border-line bg-card text-muted hover:border-accent hover:text-ink'
       }`}
     >
       {icon}

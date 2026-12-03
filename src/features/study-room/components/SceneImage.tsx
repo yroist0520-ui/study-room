@@ -62,8 +62,8 @@ export function SceneImage({ src, alt }: SceneImageProps) {
         </>
       )}
       {status === 'loading' && (
-        <p className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-[0.3em] text-white/45">
-          Loading scene…
+        <p className="absolute inset-0 flex items-center justify-center text-xs text-white/60">
+          场景加载中…
         </p>
       )}
     </div>

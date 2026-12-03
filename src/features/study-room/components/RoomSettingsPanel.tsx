@@ -14,9 +14,11 @@ interface RoomSettingsPanelProps {
 }
 
 const optionButton = (active: boolean) =>
-  `min-h-[40px] border px-3 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
-    active ? 'border-white/70 bg-white/15 text-white' : 'border-white/20 text-white/55 hover:text-white'
-  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`
+  `press min-h-[40px] rounded-full border px-4 py-2 text-xs transition-colors ${
+    active
+      ? 'border-accent bg-accent text-white hover:bg-accent-deep'
+      : 'border-line text-ink/65 hover:border-accent hover:bg-sage hover:text-ink'
+  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`
 
 export function RoomSettingsPanel({
   perspective,
@@ -31,22 +33,22 @@ export function RoomSettingsPanel({
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Perspective</p>
+        <p className="text-xs font-medium text-ink/60">视角</p>
         <div className="mt-2 flex gap-2">
           <button type="button" className={optionButton(perspective === 'first')} onClick={() => onPerspective('first')}>
-            First person
+            第一视角
           </button>
           <button type="button" className={optionButton(perspective === 'third')} onClick={() => onPerspective('third')}>
-            Third person
+            第三视角
           </button>
         </div>
       </div>
 
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Scene media</p>
+        <p className="text-xs font-medium text-ink/60">场景画面</p>
         <div className="mt-2 flex gap-2">
           <button type="button" className={optionButton(mediaMode === 'image')} onClick={() => onMediaMode('image')}>
-            Still image
+            静态图片
           </button>
           <button
             type="button"
@@ -54,10 +56,10 @@ export function RoomSettingsPanel({
             className={`${optionButton(mediaMode === 'video')} disabled:cursor-not-allowed disabled:opacity-35`}
             onClick={() => onMediaMode('video')}
           >
-            Motion scene
+            动态画面
           </button>
         </div>
-        {!motionAvailable && <p className="mt-2 text-xs text-white/40">当前视角没有视频素材。</p>}
+        {!motionAvailable && <p className="mt-2 text-xs text-ink/50">当前视角没有视频素材。</p>}
       </div>
 
       <VideoCacheControl
@@ -66,18 +68,18 @@ export function RoomSettingsPanel({
       />
 
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Scene sound</p>
+        <p className="text-xs font-medium text-ink/60">场景声音</p>
         <div className="mt-2 flex gap-2">
           <button type="button" className={optionButton(!soundEnabled)} onClick={() => onSound(false)}>
-            Muted
+            静音
           </button>
           <button type="button" className={optionButton(soundEnabled)} onClick={() => onSound(true)}>
-            Sound on
+            开启声音
           </button>
         </div>
       </div>
 
-      <p className="border-t border-white/10 pt-4 font-cn-serif text-xs leading-5 text-white/40">
+      <p className="border-t border-line pt-4 font-cn-serif text-xs leading-5 text-ink/55">
         视角、媒体模式与声音设置会写入 IndexedDB，刷新后自动恢复。番茄钟、音频与陪伴系统将在后续阶段开放。
       </p>
     </div>

@@ -1,12 +1,21 @@
 import { NavLink } from 'react-router-dom'
 import { mobileNavItems } from '@/components/navigation'
 
+/** 底部导航展示名：底部空间有限，使用比侧栏更短的叫法。 */
+const bottomNavLabels: Record<string, string> = {
+  '/': '首页',
+  '/explore': '探索',
+  '/study/tasks': '任务',
+  '/statistics': '统计',
+  '/profile': '我的',
+}
+
 /** 移动端底部导航占位，使用 safe-area 适配全面屏设备。 */
 export function MobileBottomNav() {
   return (
     <nav
       aria-label="移动端主导航"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 rounded-t-2xl border-t border-line bg-card/95 shadow-soft backdrop-blur md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="grid grid-cols-5">
@@ -16,13 +25,13 @@ export function MobileBottomNav() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 py-2.5 text-[11px] ${
-                  isActive ? 'text-ink' : 'text-muted'
+                `press flex flex-col items-center gap-1 rounded-xl py-2.5 text-[11px] ${
+                  isActive ? 'font-medium text-accent-deep' : 'text-muted'
                 }`
               }
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
-              <span>{label}</span>
+              <span>{bottomNavLabels[to] ?? label}</span>
             </NavLink>
           </li>
         ))}

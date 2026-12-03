@@ -57,16 +57,16 @@ export function TaskEditor({ initial, onSubmit, onCancel }: TaskEditorProps) {
     setError(null)
   }
 
-  const field = 'min-h-[44px] w-full border border-line bg-card px-3 py-2 text-sm text-ink'
+  const field = 'min-h-[44px] w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 
   return (
-    <div className="space-y-4 border border-line bg-card p-5">
+    <div className="space-y-4 rounded-2xl border border-line bg-card p-5 shadow-soft pop-in">
       <label className="block">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-muted">Title</span>
+        <span className="text-xs text-muted">标题</span>
         <input value={title} onChange={(event) => setTitle(event.target.value)} className={`mt-2 ${field}`} />
       </label>
       <label className="block">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-muted">Description</span>
+        <span className="text-xs text-muted">描述</span>
         <textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -76,19 +76,19 @@ export function TaskEditor({ initial, onSubmit, onCancel }: TaskEditorProps) {
       </label>
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="block">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted">Priority</span>
+          <span className="text-xs text-muted">优先级</span>
           <select value={priority} onChange={(event) => setPriority(event.target.value as TaskPriority)} className={`mt-2 ${field}`}>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
+            <option value="low">低</option>
+            <option value="medium">中</option>
+            <option value="high">高</option>
           </select>
         </label>
         <label className="block">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted">Estimated minutes</span>
+          <span className="text-xs text-muted">预计时长（分钟）</span>
           <input type="number" min={1} max={480} value={estimatedMinutes} onChange={(event) => setEstimatedMinutes(event.target.value)} className={`mt-2 ${field}`} />
         </label>
         <label className="block">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted">Due date</span>
+          <span className="text-xs text-muted">截止日期</span>
           <input type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} className={`mt-2 ${field}`} />
         </label>
       </div>
@@ -97,12 +97,12 @@ export function TaskEditor({ initial, onSubmit, onCancel }: TaskEditorProps) {
         <button
           type="button"
           onClick={submit}
-          className="min-h-[44px] border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Save task
+          保存任务
         </button>
-        <button type="button" onClick={onCancel} className="min-h-[44px] border border-line px-5 text-[11px] uppercase tracking-[0.16em] text-muted">
-          Cancel
+        <button type="button" onClick={onCancel} className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 text-sm text-ink transition-colors hover:border-accent hover:bg-sage press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          取消
         </button>
       </div>
     </div>

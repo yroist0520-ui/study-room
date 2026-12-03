@@ -28,7 +28,7 @@ export function UpdatePromptBar({ className = '' }: { className?: string }) {
     <div
       role="status"
       aria-live="polite"
-      className={`flex items-center gap-3 border border-line bg-paper/95 px-4 py-3 backdrop-blur ${className}`}
+      className={`flex items-center gap-3 rounded-xl border border-line bg-card/95 px-4 py-3 shadow-soft backdrop-blur ${className}`}
     >
       <p className="min-w-0 flex-1 text-[11px] leading-relaxed text-ink">
         新版本已准备好。你可以先完成当前的学习，再更新应用。
@@ -37,7 +37,7 @@ export function UpdatePromptBar({ className = '' }: { className?: string }) {
         type="button"
         onClick={handleUpdate}
         disabled={applying}
-        className="inline-flex shrink-0 items-center gap-1.5 bg-ink px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-paper disabled:opacity-60"
+        className="press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-white shadow-soft transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         <RefreshCw className={`h-3.5 w-3.5 ${applying ? 'animate-spin' : ''}`} aria-hidden="true" />
         {applying ? '更新中' : '立即更新'}

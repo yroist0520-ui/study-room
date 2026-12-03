@@ -21,13 +21,13 @@ import { useRoomConfig } from './hooks/useRoomConfig'
 import { useImmersiveRoom } from './useImmersiveRoom'
 
 const panelTitles: Record<Exclude<RoomPanelId, null>, string> = {
-  settings: 'Room settings',
-  timer: 'Focus timer',
-  tasks: 'Study tasks',
-  ambience: 'Ambience',
-  music: 'Music',
-  companions: 'Companions',
-  guard: 'Focus guard',
+  settings: '房间设置',
+  timer: '专注计时',
+  tasks: '学习任务',
+  ambience: '环境音',
+  music: '背景音乐',
+  companions: '学习陪伴',
+  guard: '专注监督',
 }
 
 /** 沉浸式自习室主体：场景占满视口，UI 只做轻量悬浮辅助。 */
@@ -86,7 +86,7 @@ export function ImmersiveRoomPage() {
   const exitRoom = () => navigate('/explore')
 
   return (
-    <div className="relative h-dvh min-h-dvh w-full overflow-hidden bg-[#111210]">
+    <div className="fade-in relative h-dvh min-h-dvh w-full overflow-hidden bg-[#111210]">
       <RoomSceneViewer
         scene={scene}
         perspective={perspective}
@@ -112,8 +112,8 @@ export function ImmersiveRoomPage() {
       </div>
 
       {mediaMode === 'video' && !motionAvailable && (
-        <p className="absolute left-1/2 top-[7.6rem] z-10 max-w-[80vw] -translate-x-1/2 text-center text-[10px] uppercase tracking-[0.14em] text-white/45 sm:top-[8.6rem]">
-          Motion scene is only available in first person for this space
+        <p className="absolute left-1/2 top-[7.6rem] z-10 max-w-[80vw] -translate-x-1/2 rounded-full bg-black/35 px-4 py-1.5 text-center text-xs text-white/75 backdrop-blur-sm sm:top-[8.6rem]">
+          当前空间的动态画面仅第一视角可用
         </p>
       )}
 

@@ -87,11 +87,11 @@ export function SettingsPage() {
 
   if (!preferences) {
     return (
-      <div className="mx-auto w-full max-w-3xl">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Settings</p>
-        <h1 className="mt-3 font-editorial text-5xl text-ink">正在读取设置…</h1>
+      <div className="mx-auto w-full max-w-3xl fade-in">
+        <p className="text-xs text-accent">设置</p>
+        <h1 className="mt-3 font-cn-serif text-5xl text-ink">正在读取设置…</h1>
         {error && (
-          <p role="alert" className="mt-6 border border-line bg-surface px-4 py-3 text-sm text-ink">
+          <p role="alert" className="mt-6 rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink">
             {error}
           </p>
         )}
@@ -100,13 +100,13 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl pb-24">
+    <div className="mx-auto w-full max-w-3xl pb-24 fade-in">
       <header className="border-b border-line pb-6">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Settings</p>
-        <h1 className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl">
-          Preferences.
+        <p className="text-xs text-accent">设置</p>
+        <h1 className="mt-3 font-cn-serif text-5xl leading-none text-ink sm:text-6xl">
+          偏好设置
         </h1>
-        <p className="mt-4 font-editorial text-lg italic text-muted">
+        <p className="mt-4 text-sm text-muted">
           这些设置保存在本机，登录后会同步到你的账号。
         </p>
       </header>
@@ -114,7 +114,7 @@ export function SettingsPage() {
       {error && (
         <p
           role="alert"
-          className="mt-6 border border-line bg-surface px-4 py-3 text-sm text-ink"
+          className="mt-6 rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink"
         >
           {error}
         </p>
@@ -180,13 +180,13 @@ export function SettingsPage() {
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-muted">默认环境音</span>
+            <span className="text-xs text-muted">默认环境音</span>
             <select
               value={preferences.ambienceId ?? ''}
               onChange={(event) =>
                 void persist({ ambienceId: event.target.value || null }, '默认环境音')
               }
-              className="mt-2 w-full border border-line bg-surface/50 px-3 py-2.5 text-sm text-ink focus-visible:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="mt-2 w-full rounded-lg border border-line bg-card px-3 py-2.5 text-sm text-ink focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <option value="">无</option>
               {ambienceTracks.map((track) => (
@@ -198,11 +198,11 @@ export function SettingsPage() {
           </label>
 
           <label className="block">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-muted">默认背景音乐</span>
+            <span className="text-xs text-muted">默认背景音乐</span>
             <select
               value={preferences.musicId ?? ''}
               onChange={(event) => void persist({ musicId: event.target.value || null }, '默认背景音乐')}
-              className="mt-2 w-full border border-line bg-surface/50 px-3 py-2.5 text-sm text-ink focus-visible:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="mt-2 w-full rounded-lg border border-line bg-card px-3 py-2.5 text-sm text-ink focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <option value="">无</option>
               {musicTracks.map((track) => (
@@ -236,7 +236,7 @@ export function SettingsPage() {
             type="checkbox"
             checked={preferences.reduceMotion}
             onChange={(event) => void persist({ reduceMotion: event.target.checked }, '减少动效')}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[#222321]"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-accent-deep"
           />
           <span>
             <span className="block text-sm text-ink">减少动效</span>
@@ -247,7 +247,7 @@ export function SettingsPage() {
         </label>
       </SettingsSection>
 
-      <p className="mt-10 text-[10px] uppercase tracking-[0.2em] text-muted">
+      <p className="mt-10 text-xs text-muted">
         {saving ? `正在保存 ${saving}…` : '所有更改已保存'}
       </p>
     </div>
@@ -264,7 +264,7 @@ interface SettingsSectionProps {
 function SettingsSection({ title, description, children }: SettingsSectionProps) {
   return (
     <section className="mt-10 border-b border-line pb-8">
-      <h2 className="font-editorial text-2xl text-ink">{title}</h2>
+      <h2 className="font-cn-serif text-2xl text-ink">{title}</h2>
       <p className="mt-1 text-xs text-muted">{description}</p>
       <div className="mt-5">{children}</div>
     </section>
@@ -285,10 +285,10 @@ function ChoiceCard({ active, onClick, label, icon }: ChoiceCardProps) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center justify-center gap-2 border px-4 py-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm transition-colors press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         active
-          ? 'border-ink bg-ink text-paper'
-          : 'border-line text-ink hover:border-ink'
+          ? 'border-accent bg-sage text-accent-deep'
+          : 'border-line text-ink hover:border-accent hover:bg-sage'
       }`}
     >
       {icon}
@@ -309,7 +309,7 @@ function VolumeRow({ label, value, onChange }: VolumeRowProps) {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-muted">{label}</span>
+        <span className="text-xs text-muted">{label}</span>
         <span className="text-xs text-muted">{percent}%</span>
       </div>
       <div className="mt-2 flex items-center gap-3">
@@ -326,7 +326,7 @@ function VolumeRow({ label, value, onChange }: VolumeRowProps) {
           value={percent}
           onChange={(event) => onChange(Number(event.target.value) / 100)}
           aria-label={label}
-          className="w-full accent-[#222321]"
+          className="w-full accent-accent-deep"
         />
       </div>
     </div>

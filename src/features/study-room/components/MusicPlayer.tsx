@@ -16,39 +16,35 @@ export function MusicPlayer() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Now playing</p>
-        <p className="mt-2 font-editorial text-2xl">{current?.name ?? 'No track selected'}</p>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/40">
-          {playing ? 'Playing' : 'Paused'}
-        </p>
+        <p className="text-xs font-medium text-ink/60">正在播放</p>
+        <p className="mt-2 font-editorial text-2xl leading-snug">{current?.name ?? '未选择曲目'}</p>
+        <p className="mt-1 text-xs text-ink/55">{playing ? '播放中' : '已暂停'}</p>
         {/* 素材为本地合成音频，明确标注避免被误认为真实版权曲库。 */}
-        <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-white/30">
-          Locally generated demo audio
-        </p>
+        <p className="mt-2 text-xs text-ink/45">本地合成的演示音频</p>
       </div>
 
       <div className="flex gap-2">
         <button
           type="button"
           onClick={previous}
-          className="min-h-[44px] flex-1 border border-white/25 text-[10px] uppercase tracking-[0.12em] text-white/70"
+          className="press min-h-[44px] flex-1 rounded-full border border-line text-sm text-ink/70 transition-colors hover:border-accent hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          Previous
+          上一首
         </button>
         <button
           type="button"
           onClick={() => void toggle()}
           disabled={!selectedId}
-          className="min-h-[44px] flex-1 border border-white/50 text-[10px] uppercase tracking-[0.12em] text-white disabled:opacity-35"
+          className="press min-h-[44px] flex-1 rounded-full bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-deep disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          {playing ? 'Pause' : 'Play'}
+          {playing ? '暂停' : '播放'}
         </button>
         <button
           type="button"
           onClick={next}
-          className="min-h-[44px] flex-1 border border-white/25 text-[10px] uppercase tracking-[0.12em] text-white/70"
+          className="press min-h-[44px] flex-1 rounded-full border border-line text-sm text-ink/70 transition-colors hover:border-accent hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          Next
+          下一首
         </button>
       </div>
 
@@ -59,9 +55,11 @@ export function MusicPlayer() {
             type="button"
             onClick={() => select(track.id)}
             aria-pressed={selectedId === track.id}
-            className={`min-h-[40px] border px-3 text-[10px] uppercase tracking-[0.1em] ${
-              selectedId === track.id ? 'border-white/70 bg-white/15 text-white' : 'border-white/20 text-white/55'
-            }`}
+            className={`press min-h-[40px] rounded-full border px-3 text-xs transition-colors ${
+              selectedId === track.id
+                ? 'border-accent bg-accent text-white'
+                : 'border-line text-ink/65 hover:border-accent hover:bg-sage hover:text-ink'
+            } focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
           >
             {track.name}
           </button>
@@ -69,7 +67,7 @@ export function MusicPlayer() {
       </div>
 
       <label className="block">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">Music volume</span>
+        <span className="text-xs font-medium text-ink/60">音乐音量</span>
         <input
           type="range"
           min={0}
@@ -78,7 +76,7 @@ export function MusicPlayer() {
           value={volume}
           onChange={(event) => setVolume(Number(event.target.value))}
           aria-label="音乐音量"
-          className="mt-2 w-full accent-white"
+          className="mt-2 w-full accent-accent"
         />
       </label>
     </div>

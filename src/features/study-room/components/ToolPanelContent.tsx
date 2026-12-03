@@ -18,23 +18,25 @@ function RoomTaskPanel() {
 
   return (
     <div className="space-y-3">
-      {!tasks?.length && <p className="text-xs text-white/50">还没有任务。先创建一条，再绑定到当前专注。</p>}
+      {!tasks?.length && <p className="text-xs text-ink/50">还没有任务。先创建一条，再绑定到当前专注。</p>}
       {tasks?.slice(0, 6).map((task) => (
         <button
           key={task.id}
           type="button"
           onClick={() => setTask(task.id)}
-          className={`flex min-h-[44px] w-full items-center justify-between gap-2 border px-3 text-left text-xs ${
-            selectedTaskId === task.id ? 'border-white/60 bg-white/10 text-white' : 'border-white/20 text-white/60'
-          }`}
+          className={`press flex min-h-[44px] w-full items-center justify-between gap-2 rounded-2xl border px-3 text-left text-xs transition-colors ${
+            selectedTaskId === task.id
+              ? 'border-accent bg-sage text-ink'
+              : 'border-line text-ink/65 hover:border-accent hover:bg-sage/60 hover:text-ink'
+          } focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
         >
           <span className="truncate">{task.title}</span>
-          <span className="shrink-0 text-[9px] uppercase tracking-[0.14em] text-white/40">{task.status}</span>
+          <span className="shrink-0 text-[10px] text-ink/45">{task.status}</span>
         </button>
       ))}
       <Link
         to="/study/tasks"
-        className="inline-block min-h-[44px] border border-white/40 px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-white"
+        className="press inline-flex min-h-[44px] items-center rounded-full border border-line px-5 py-2 text-xs text-ink/70 transition-colors hover:border-accent hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
         管理全部任务
       </Link>

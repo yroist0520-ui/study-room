@@ -23,26 +23,26 @@ export function HomeNavigation() {
         <nav aria-label="首页主导航" className="hidden items-center gap-9 md:flex">
           <Link
             to="/explore"
-            className="text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="text-sm text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            Explore
+            场景探索
           </Link>
           <Link
             to="/study/tasks"
-            className="text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="text-sm text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            My Study
+            我的学习
           </Link>
           <a
             href="#about"
-            className="text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="text-sm text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            About
+            关于
           </a>
           <Link
             to="/profile"
             aria-label="个人中心"
-            className="text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="text-muted transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             <UserRound className="h-[18px] w-[18px]" aria-hidden="true" />
           </Link>
@@ -69,27 +69,27 @@ export function HomeNavigation() {
           <Link
             to="/explore"
             onClick={() => setMenuOpen(false)}
-            className="block border-b border-line py-3 font-editorial text-2xl text-ink"
+            className="block border-b border-line py-3 font-cn-serif text-xl text-ink"
           >
-            Explore
+            场景探索
           </Link>
           <Link
             to="/study/tasks"
             onClick={() => setMenuOpen(false)}
-            className="block border-b border-line py-3 font-editorial text-2xl text-ink"
+            className="block border-b border-line py-3 font-cn-serif text-xl text-ink"
           >
-            My Study
+            我的学习
           </Link>
-          <a href="#about" onClick={() => setMenuOpen(false)} className="block border-b border-line py-3 font-editorial text-2xl text-ink">
-            About
+          <a href="#about" onClick={() => setMenuOpen(false)} className="block border-b border-line py-3 font-cn-serif text-xl text-ink">
+            关于
           </a>
           <Link
             to="/profile"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-muted"
           >
             <UserRound className="h-4 w-4" aria-hidden="true" />
-            Profile
+            个人中心
           </Link>
         </nav>
       )}

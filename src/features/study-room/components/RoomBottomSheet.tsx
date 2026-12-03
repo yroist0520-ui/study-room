@@ -28,20 +28,20 @@ export function RoomBottomSheet({ title, onClose, children }: RoomBottomSheetPro
       <section
         role="dialog"
         aria-label={title}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/20 bg-[#1b1c1a]/95 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-white md:inset-x-auto md:bottom-24 md:right-6 md:w-80 md:border md:pb-5"
+        className="sheet-up fixed inset-x-0 bottom-0 z-30 rounded-t-3xl border border-line bg-card/95 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink shadow-float backdrop-blur-sm md:inset-x-auto md:bottom-24 md:right-6 md:w-80 md:rounded-3xl md:pb-5"
       >
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-editorial text-2xl leading-none">{title}</h2>
+          <h2 className="font-cn-serif text-xl leading-snug">{title}</h2>
           <button
             type="button"
             aria-label="关闭面板"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center border border-white/20 text-white/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="press flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink/55 transition-colors hover:border-accent hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="mt-5 text-sm text-white/65">{children}</div>
+        <div className="mt-5 text-sm text-ink/70">{children}</div>
       </section>
     </>
   )

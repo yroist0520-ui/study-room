@@ -145,17 +145,16 @@ export default defineConfig(() => {
           // 部署在子路径时若写死 '/'，安装到主屏后启动会跳到站点根目录而不是应用。
           id: normalizedBase,
           name: 'STUDY ROOM',
-          short_name: 'Study Room',
-          description:
-            'Find your quiet place. A little space for focus, reflection and growth.',
+          short_name: 'STUDY ROOM',
+          description: '找一处安静的角落，记录每一次专注。中国日常摄影风格 + 温暖治愈系自习空间。',
           lang: 'zh-CN',
           dir: 'ltr',
           start_url: normalizedBase,
           scope: normalizedBase,
           display: 'standalone',
           orientation: 'any',
-          theme_color: '#F7F6F2',
-          background_color: '#F7F6F2',
+          theme_color: '#FAF8F4',
+          background_color: '#FAF8F4',
           categories: ['education', 'productivity', 'lifestyle'],
           icons: [
             {

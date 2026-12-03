@@ -18,10 +18,8 @@ export function OfflineBanner({ className = '' }: { className?: string }) {
     <div
       role="status"
       aria-live="polite"
-      className={`flex items-center gap-2.5 rounded-none border px-3 py-2 text-[11px] shadow-sm ${
-        reconnecting
-          ? 'border-sky-700/25 bg-sky-50 text-sky-900'
-          : 'border-amber-700/25 bg-amber-50 text-amber-900'
+      className={`flex items-center gap-2.5 rounded-xl border border-line px-3 py-2 text-[11px] shadow-soft ${
+        reconnecting ? 'bg-mist text-ink' : 'bg-cream text-ink'
       } ${className}`}
     >
       {reconnecting ? (

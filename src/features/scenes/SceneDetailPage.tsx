@@ -21,12 +21,12 @@ export function SceneDetailPage() {
   if (!scene) {
     return (
       <div className="mx-auto max-w-3xl">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Scene not found</p>
-        <h1 className="mt-3 font-editorial text-5xl text-ink">This space is unavailable.</h1>
+        <p className="text-xs font-medium text-accent-deep">场景不存在</p>
+        <h1 className="mt-3 font-cn-serif text-4xl text-ink">这个空间暂时无法访问</h1>
         <p className="mt-4 text-sm text-muted">没有找到场景 ID：{sceneId ?? '未知'}。请从场景列表重新选择。</p>
-        <Link to="/explore" className="mt-8 inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-[11px] uppercase tracking-[0.18em]">
+        <Link to="/explore" className="press mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to spaces
+          返回场景列表
         </Link>
       </div>
     )
@@ -39,16 +39,16 @@ export function SceneDetailPage() {
     <div className="mx-auto w-full max-w-5xl">
       <Link
         to="/explore"
-        className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:text-ink"
+        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink focus-visible:text-ink"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        All spaces
+        全部场景
       </Link>
 
       <div className="mt-8 border-b border-line pb-6">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-accent">{scene.category}</p>
-        <h1 className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl">{scene.name}</h1>
-        <p className="mt-4 max-w-2xl font-editorial text-xl italic text-muted">{scene.description}</p>
+        <p className="text-xs font-medium text-accent-deep">{scene.category}</p>
+        <h1 className="mt-3 font-cn-serif text-4xl leading-tight text-ink sm:text-5xl">{scene.name}</h1>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">{scene.description}</p>
       </div>
 
       <SceneImage
@@ -56,35 +56,35 @@ export function SceneDetailPage() {
         alt={scene.name}
         eager
         sizes={FULL_SIZES}
-        className="mt-8 aspect-[16/10] w-full border border-line sm:aspect-[16/8]"
+        className="mt-8 aspect-[16/10] w-full rounded-2xl border border-line shadow-card sm:aspect-[16/8]"
       />
 
       <div className="mt-8 grid gap-8 sm:grid-cols-2">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Perspectives</p>
-          <p className="mt-3 text-sm text-ink">First person · {firstAvailable ? 'Available' : 'Not available yet'}</p>
-          <p className="mt-1 text-sm text-ink">Third person · {thirdAvailable ? 'Available' : 'Not available yet'}</p>
-          <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-muted">Media</p>
-          <p className="mt-2 text-sm text-ink">Static image{scene.mediaMode === 'video' ? ' · Motion scene' : ''}</p>
+          <p className="text-xs text-muted">视角</p>
+          <p className="mt-3 text-sm text-ink">第一视角 · {firstAvailable ? '可用' : '暂未提供'}</p>
+          <p className="mt-1 text-sm text-ink">第三视角 · {thirdAvailable ? '可用' : '暂未提供'}</p>
+          <p className="mt-4 text-xs text-muted">素材类型</p>
+          <p className="mt-2 text-sm text-ink">静态摄影{scene.mediaMode === 'video' ? ' · 动态场景' : ''}</p>
         </div>
         <div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-muted">Tags</p>
+          <p className="text-xs text-muted">标签</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {scene.tags.map((tag) => (
-              <span key={tag} className="border border-line px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-muted">
+              <span key={tag} className="rounded-full bg-sage px-3 py-1 text-xs text-accent-deep">
                 {tag}
               </span>
             ))}
           </div>
-          <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-muted">{DEMO_DATA_NOTICE}</p>
+          <p className="mt-6 text-xs text-muted">{DEMO_DATA_NOTICE}</p>
         </div>
       </div>
 
       <Link
         to={`/room/private?sceneId=${scene.id}`}
-        className="group mt-10 inline-flex items-center gap-3 border border-ink px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-paper active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="press group mt-10 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        Enter this space
+        进入这个空间
         <ArrowUpRight
           className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           aria-hidden="true"

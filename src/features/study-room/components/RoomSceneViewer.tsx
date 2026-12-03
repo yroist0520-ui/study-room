@@ -67,21 +67,21 @@ export function RoomSceneViewer({ scene, perspective, mediaMode, soundEnabled }:
           {!hasMedia ? (
             <MediaFallback
               label={scene.name}
-              title="This perspective is not available"
+              title="这个视角暂时没有画面"
               detail={`「${perspective === 'first' ? '第一视角' : '第三视角'}」素材尚未配置，未使用其他图片伪装切换。`}
             />
           ) : useVideo && media.video ? (
             <SceneVideo
               src={media.video}
               poster={media.poster ?? media.image ?? scene.coverImage}
-              label={`${scene.name} · ${perspective === 'first' ? 'first person' : 'third person'}`}
+              label={`${scene.name} · ${perspective === 'first' ? '第一视角' : '第三视角'}`}
               active={inView && !document.hidden}
               soundEnabled={soundEnabled}
             />
           ) : media.image ? (
-            <SceneImage src={media.image} alt={`${scene.name} · ${perspective === 'first' ? 'first person' : 'third person'}`} />
+            <SceneImage src={media.image} alt={`${scene.name} · ${perspective === 'first' ? '第一视角' : '第三视角'}`} />
           ) : (
-            <MediaFallback label={scene.name} title="Media unavailable" />
+            <MediaFallback label={scene.name} title="素材暂时无法显示" />
           )}
         </motion.div>
       </AnimatePresence>

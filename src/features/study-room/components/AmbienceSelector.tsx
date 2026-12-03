@@ -20,9 +20,11 @@ export function AmbienceSelector() {
               type="button"
               onClick={() => select(track.id)}
               aria-pressed={active}
-              className={`min-h-[44px] border px-2 text-[10px] uppercase tracking-[0.1em] transition-colors ${
-                active ? 'border-white/70 bg-white/15 text-white' : 'border-white/20 text-white/55 hover:text-white'
-              } focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+              className={`press min-h-[44px] rounded-full border px-3 text-xs transition-colors ${
+                active
+                  ? 'border-accent bg-accent text-white'
+                  : 'border-line text-ink/65 hover:border-accent hover:bg-sage hover:text-ink'
+              } focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
             >
               {track.name}
             </button>
@@ -34,13 +36,13 @@ export function AmbienceSelector() {
         type="button"
         onClick={() => void toggle()}
         disabled={!selectedId}
-        className="min-h-[44px] w-full border border-white/40 text-[10px] uppercase tracking-[0.16em] text-white disabled:opacity-35"
+        className="press min-h-[44px] w-full rounded-full bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-deep disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
-        {playing ? 'Pause ambience' : 'Play ambience'}
+        {playing ? '暂停环境音' : '播放环境音'}
       </button>
 
       <label className="block">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">Ambience volume</span>
+        <span className="text-xs font-medium text-ink/60">环境音音量</span>
         <input
           type="range"
           min={0}
@@ -49,11 +51,11 @@ export function AmbienceSelector() {
           value={volume}
           onChange={(event) => setVolume(Number(event.target.value))}
           aria-label="环境音音量"
-          className="mt-2 w-full accent-white"
+          className="mt-2 w-full accent-accent"
         />
       </label>
 
-      {!selectedId && <p className="text-xs text-white/45">尚未选择环境音。所有素材为本地合成演示音频。</p>}
+      {!selectedId && <p className="text-xs text-ink/50">尚未选择环境音。所有素材为本地合成的演示音频。</p>}
     </div>
   )
 }

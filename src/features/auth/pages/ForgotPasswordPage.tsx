@@ -37,9 +37,9 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthShell
-      eyebrow="Account"
-      title="Reset your password."
-      subtitle="We will send a link to your inbox."
+      eyebrow="账号"
+      title="重置密码"
+      subtitle="我们会把重置链接送到你的邮箱。"
       footer={
         <Link to="/login" className="underline underline-offset-2 hover:text-ink">
           返回登录
@@ -72,7 +72,7 @@ export function ForgotPasswordPage() {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         <AuthField
           id="forgot-email"
-          label="Email"
+          label="邮箱"
           type="email"
           value={email}
           onChange={setEmail}
@@ -83,9 +83,9 @@ export function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={!configured || submitting}
-          className="min-h-[48px] w-full border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="press min-h-[48px] w-full rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {submitting ? 'Sending…' : 'Send reset link'}
+          {submitting ? '发送中…' : '发送重置链接'}
         </button>
       </form>
     </AuthShell>

@@ -1,6 +1,12 @@
 import { formatTime } from '@/services/timer/timerEngine'
 import { useTimerStore } from '@/stores'
 
+const statusLabels: Record<string, string> = {
+  idle: '准备开始',
+  interrupted: '已中断',
+  completed: '已完成',
+}
+
 export function FocusTimer() {
   const snapshot = useTimerStore((state) => state.snapshot)
   const remainingSec = useTimerStore((state) => state.remainingSec)
@@ -13,14 +19,14 @@ export function FocusTimer() {
 
   return (
     <div className="text-center">
-      <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">
-        {snapshot?.sessionType === 'break' ? 'BREAK SESSION' : 'FOCUS SESSION'}
+      <p className="font-cn-serif text-sm tracking-wide text-ink/60">
+        {snapshot?.sessionType === 'break' ? '休息中' : '专注中'}
       </p>
-      <p className="mt-3 font-editorial text-6xl leading-none tabular-nums text-white sm:text-7xl" aria-live="off">
+      <p className="mt-3 font-editorial text-6xl leading-none tabular-nums text-ink sm:text-7xl" aria-live="off">
         {formatTime(display)}
       </p>
-      <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-white/40">
-        {countUp ? 'Counting up' : status === 'paused' ? 'Paused' : status === 'running' ? 'In progress' : status}
+      <p className="mt-3 text-xs text-ink/55">
+        {countUp ? '自由正计时中' : status === 'paused' ? '已暂停' : status === 'running' ? '专注进行中' : statusLabels[status] ?? '准备开始'}
       </p>
     </div>
   )

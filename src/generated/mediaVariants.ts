@@ -22,28 +22,31 @@ export const sceneVariants: Record<string, SceneVariant> = {
     "webp": "/media/scenes/classroom.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 563
+    "fullWidth": 2000,
+    "fullHeight": 1333
   },
   "/scenes/coffee-house.jpg": {
     "webp": "/media/scenes/coffee-house.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 661
+    "fullWidth": 2000,
+    "fullHeight": 1333
   },
   "/scenes/forest-cabin.jpg": {
     "webp": "/media/scenes/forest-cabin.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 667
+    "fullWidth": 2000,
+    "fullHeight": 1333
   },
   "/scenes/hero-library.jpg": {
     "webp": "/media/scenes/hero-library.webp",
@@ -53,45 +56,55 @@ export const sceneVariants: Record<string, SceneVariant> = {
       1600
     ],
     "fullWidth": 2000,
-    "fullHeight": 1849
+    "fullHeight": 1334
   },
   "/scenes/library-first-person.jpg": {
     "webp": "/media/scenes/library-first-person.webp",
-    "widths": [],
-    "fullWidth": 600,
-    "fullHeight": 400
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 1619,
+    "fullHeight": 2000
   },
   "/scenes/library-third-person.jpg": {
     "webp": "/media/scenes/library-third-person.webp",
-    "widths": [],
-    "fullWidth": 600,
-    "fullHeight": 400
+    "widths": [
+      600,
+      900
+    ],
+    "fullWidth": 1500,
+    "fullHeight": 2000
   },
   "/scenes/night-study.jpg": {
     "webp": "/media/scenes/night-study.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 751
+    "fullWidth": 2000,
+    "fullHeight": 2000
   },
   "/scenes/rainy-window.jpg": {
     "webp": "/media/scenes/rainy-window.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 1500
+    "fullWidth": 2000,
+    "fullHeight": 1332
   },
   "/scenes/university-library.jpg": {
     "webp": "/media/scenes/university-library.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1000,
-    "fullHeight": 586
+    "fullWidth": 2000,
+    "fullHeight": 2000
   }
 }

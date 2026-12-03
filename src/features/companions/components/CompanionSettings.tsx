@@ -1,6 +1,15 @@
 import { Link } from 'react-router-dom'
-import { actionLabels, useCompanionAction } from '../hooks/useCompanionAction'
+import { useCompanionAction } from '../hooks/useCompanionAction'
 import { useCompanionStore, useRoomStore } from '@/stores'
+import type { CompanionAction } from '@/types'
+
+const actionLabels: Record<CompanionAction, string> = {
+  idle: '待机中',
+  studying: '学习中',
+  resting: '休息中',
+  completed: '完成专注',
+  interrupted: '被打断',
+}
 
 /** 自习室内的轻量人物设置：显示、位置锁定、大小、第一视角可见性与移除。 */
 export function CompanionSettings() {
@@ -15,16 +24,16 @@ export function CompanionSettings() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <span className="text-[10px] uppercase tracking-[0.18em] text-white/45">Action · {actionLabels[action]}</span>
+        <span className="text-xs text-white/45">当前动作 · {actionLabels[action]}</span>
         <button
           type="button"
           onClick={() => setEditing(!editing)}
           aria-pressed={editing}
-          className={`min-h-[40px] border px-3 text-[10px] uppercase tracking-[0.14em] ${
-            editing ? 'border-white/70 bg-white/15 text-white' : 'border-white/25 text-white/60'
+          className={`min-h-[40px] rounded-full border px-4 text-xs transition-colors press ${
+            editing ? 'border-white/70 bg-white/15 text-white' : 'border-white/25 text-white/60 hover:text-white'
           }`}
         >
-          {editing ? 'Done editing' : 'Edit position'}
+          {editing ? '完成编辑' : '编辑位置'}
         </button>
       </div>
 
@@ -35,13 +44,13 @@ export function CompanionSettings() {
       {configs.map((config) => {
         const companion = catalog.find((item) => item.id === config.companionId)
         return (
-          <div key={config.id} className="space-y-3 border border-white/15 p-3">
+          <div key={config.id} className="space-y-3 rounded-2xl border border-white/15 bg-white/5 p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-editorial text-xl">{companion?.name ?? config.companionId}</p>
+              <p className="font-cn-serif text-xl">{companion?.name ?? config.companionId}</p>
               <button
                 type="button"
                 onClick={() => void remove(config.id)}
-                className="min-h-[40px] px-2 text-[10px] uppercase tracking-[0.14em] text-white/50 hover:text-white"
+                className="min-h-[40px] rounded-full px-3 text-xs text-white/50 transition-colors hover:text-white press"
               >
                 移除
               </button>
@@ -56,7 +65,7 @@ export function CompanionSettings() {
               />
             </div>
             <label className="block">
-              <span className="text-[10px] uppercase tracking-[0.16em] text-white/40">Size · {config.scale.toFixed(2)}</span>
+              <span className="text-xs text-white/40">大小 · {config.scale.toFixed(2)}</span>
               <input
                 type="range"
                 min={0.6}
@@ -71,7 +80,7 @@ export function CompanionSettings() {
             <button
               type="button"
               onClick={() => update(config.id, { positionX: 0.78, positionY: 0.72 })}
-              className="min-h-[40px] border border-white/20 px-3 text-[10px] uppercase tracking-[0.14em] text-white/60"
+              className="min-h-[40px] rounded-full border border-white/25 px-4 text-xs text-white/60 transition-colors hover:text-white press"
             >
               恢复默认位置
             </button>
@@ -81,7 +90,7 @@ export function CompanionSettings() {
 
       <Link
         to="/companions"
-        className="inline-flex min-h-[44px] items-center border border-white/40 px-4 text-[10px] uppercase tracking-[0.16em] text-white"
+        className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-5 text-sm text-white transition-colors hover:bg-white/10 press"
       >
         浏览人物
       </Link>
@@ -103,8 +112,8 @@ function Toggle({
       type="button"
       aria-pressed={value}
       onClick={() => onChange(!value)}
-      className={`min-h-[40px] border px-3 text-[10px] uppercase tracking-[0.12em] ${
-        value ? 'border-white/70 bg-white/15 text-white' : 'border-white/20 text-white/55'
+      className={`min-h-[40px] rounded-full border px-4 text-xs transition-colors press ${
+        value ? 'border-white/70 bg-white/15 text-white' : 'border-white/20 text-white/55 hover:text-white'
       }`}
     >
       {label}

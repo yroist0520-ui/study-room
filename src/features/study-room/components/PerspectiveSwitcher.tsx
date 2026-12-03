@@ -9,12 +9,16 @@ interface PerspectiveSwitcherProps {
 /** 第一 / 第三视角切换；缺素材的视角仍可点击，但会显示明确的不可用状态。 */
 export function PerspectiveSwitcher({ perspective, available, onChange }: PerspectiveSwitcherProps) {
   const options: Array<{ id: Perspective; label: string }> = [
-    { id: 'first', label: 'First person' },
-    { id: 'third', label: 'Third person' },
+    { id: 'first', label: '第一视角' },
+    { id: 'third', label: '第三视角' },
   ]
 
   return (
-    <div className="flex items-center gap-1 border border-white/20 bg-black/25 p-1" role="group" aria-label="场景视角">
+    <div
+      className="flex items-center gap-1 rounded-full border border-line bg-card/90 p-1 shadow-soft backdrop-blur-sm"
+      role="group"
+      aria-label="场景视角"
+    >
       {options.map((option) => {
         const active = perspective === option.id
         return (
@@ -23,12 +27,12 @@ export function PerspectiveSwitcher({ perspective, available, onChange }: Perspe
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.id)}
-            className={`flex min-h-[38px] items-center gap-2 px-3 text-[10px] uppercase tracking-[0.16em] transition-colors sm:px-4 ${
-              active ? 'bg-white/15 text-white' : 'text-white/55 hover:text-white'
-            } focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+            className={`press flex min-h-[38px] items-center gap-2 rounded-full px-3 text-xs transition-colors sm:px-4 ${
+              active ? 'bg-accent text-white' : 'text-ink/60 hover:bg-sage hover:text-ink'
+            } focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
           >
             {option.label}
-            {!available[option.id] && <span className="h-1 w-1 bg-white/35" aria-label="素材不可用" />}
+            {!available[option.id] && <span className="h-1.5 w-1.5 rounded-full bg-current opacity-40" aria-label="素材暂不可用" />}
           </button>
         )
       })}

@@ -12,7 +12,7 @@ interface RoomTopBarProps {
 /** 轻量顶部控制区：不占据场景主体。 */
 export function RoomTopBar({ sceneName, sceneMeta, soundEnabled, onToggleSound, onSettings, onExit }: RoomTopBarProps) {
   const iconButton =
-    'flex h-10 w-10 items-center justify-center border border-white/20 bg-black/20 text-white/80 transition-colors hover:bg-black/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
+    'flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card/90 text-ink/70 shadow-soft backdrop-blur-sm transition-colors hover:bg-card hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent'
 
   return (
     <div className="safe-top absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
@@ -21,8 +21,8 @@ export function RoomTopBar({ sceneName, sceneMeta, soundEnabled, onToggleSound, 
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </button>
         <div className="min-w-0">
-          <p className="truncate font-editorial text-xl leading-none text-white sm:text-2xl">{sceneName}</p>
-          <p className="mt-1 truncate text-[9px] uppercase tracking-[0.24em] text-white/55">{sceneMeta}</p>
+          <p className="truncate font-cn-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">{sceneName}</p>
+          <p className="mt-1 truncate text-[11px] text-white/70 drop-shadow">{sceneMeta}</p>
         </div>
       </div>
 

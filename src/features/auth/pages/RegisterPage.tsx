@@ -74,9 +74,9 @@ export function RegisterPage() {
 
   return (
     <AuthShell
-      eyebrow="Account"
-      title="Create your space."
-      subtitle="A quieter place to keep your records."
+      eyebrow="账号"
+      title="创建你的专属空间。"
+      subtitle="一个更安静的地方，安放你的记录。"
       footer={
         <>
           已经有账号？
@@ -112,7 +112,7 @@ export function RegisterPage() {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         <AuthField
           id="register-email"
-          label="Email"
+          label="邮箱"
           type="email"
           value={email}
           onChange={setEmail}
@@ -125,7 +125,7 @@ export function RegisterPage() {
         <div>
           <AuthField
             id="register-password"
-            label="Password"
+            label="密码"
             type="password"
             value={password}
             onChange={setPassword}
@@ -149,7 +149,7 @@ export function RegisterPage() {
 
         <AuthField
           id="register-confirm"
-          label="Confirm password"
+          label="确认密码"
           type="password"
           value={confirmPassword}
           onChange={setConfirmPassword}
@@ -162,9 +162,9 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={!configured || submitting}
-          className="min-h-[48px] w-full border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="press min-h-[48px] w-full rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {submitting ? 'Creating…' : 'Create account'}
+          {submitting ? '创建中…' : '创建账号'}
         </button>
       </form>
 

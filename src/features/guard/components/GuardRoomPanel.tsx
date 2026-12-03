@@ -67,7 +67,7 @@ export function GuardRoomPanel() {
             <button
               type="button"
               onClick={resume}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-white/40 px-3 text-[10px] uppercase tracking-[0.16em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/40 px-4 text-xs text-white transition-colors hover:bg-white/10 press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
               恢复提醒
@@ -82,7 +82,7 @@ export function GuardRoomPanel() {
           <button
             type="button"
             onClick={() => pauseFor(15)}
-            className="inline-flex min-h-[44px] items-center gap-2 border border-white/30 px-3 text-[10px] uppercase tracking-[0.16em] text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 px-4 text-xs text-white/70 transition-colors hover:bg-white/10 hover:text-white press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
             暂停 15 分钟
@@ -92,14 +92,14 @@ export function GuardRoomPanel() {
         <button
           type="button"
           onClick={refreshIdleDuration}
-          className="inline-flex min-h-[40px] items-center border border-white/20 px-3 text-[10px] uppercase tracking-[0.16em] text-white/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="inline-flex min-h-[40px] items-center rounded-full border border-white/20 px-3 text-xs text-white/45 transition-colors hover:bg-white/10 hover:text-white/70 press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           刷新无交互时长
         </button>
 
         <Link
           to="/guard"
-          className="inline-flex min-h-[44px] items-center border border-white/40 px-3 text-[10px] uppercase tracking-[0.16em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-4 text-sm text-white transition-colors hover:bg-white/10 press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           前往监督官设置页
         </Link>

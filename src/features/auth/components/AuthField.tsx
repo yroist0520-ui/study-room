@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 /**
  * 账号页面的输入字段。
- * 沿用项目既有的极简排版：暖白背景、细边框、无圆角阴影。
+ * 圆润治愈系排版：圆角输入框、柔和阴影、accent 焦点环。
  */
 
 interface AuthFieldProps {
@@ -35,7 +35,7 @@ export function AuthField({
 }: AuthFieldProps) {
   return (
     <div className="w-full">
-      <label htmlFor={id} className="block text-[10px] uppercase tracking-[0.22em] text-muted">
+      <label htmlFor={id} className="block text-xs text-muted">
         {label}
       </label>
       <input
@@ -50,7 +50,7 @@ export function AuthField({
         disabled={disabled}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-        className={`mt-2 min-h-[48px] w-full border bg-card px-3 text-sm text-ink transition-colors placeholder:text-muted/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted ${
+        className={`mt-2 min-h-[48px] w-full rounded-lg border bg-card px-3 text-sm text-ink transition-colors placeholder:text-muted/70 focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted ${
           error ? 'border-red-400' : 'border-line'
         }`}
       />
@@ -75,15 +75,15 @@ interface AuthShellProps {
   footer?: ReactNode
 }
 
-/** 账号页面的统一外壳：英文衬线标题 + 中文说明 + 表单卡片。 */
+/** 账号页面的统一外壳：中文衬线标题 + 表单卡片。 */
 export function AuthShell({ eyebrow, title, subtitle, children, footer }: AuthShellProps) {
   return (
     <div className="mx-auto w-full max-w-md py-4">
-      <p className="text-[10px] uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
-      <h1 className="mt-3 font-editorial text-4xl leading-tight text-ink sm:text-5xl">{title}</h1>
-      <p className="mt-3 font-editorial text-lg italic text-ink/75">{subtitle}</p>
+      <p className="text-xs font-medium text-accent-deep">{eyebrow}</p>
+      <h1 className="mt-3 font-cn-serif text-4xl leading-tight text-ink sm:text-5xl">{title}</h1>
+      <p className="mt-3 font-cn-serif text-lg text-ink/70">{subtitle}</p>
 
-      <div className="mt-8 border border-line bg-card p-6 sm:p-8">{children}</div>
+      <div className="mt-8 rounded-2xl border border-line bg-card p-6 shadow-soft sm:p-8">{children}</div>
 
       {footer && <div className="mt-6 text-center text-xs text-muted">{footer}</div>}
     </div>
@@ -100,12 +100,12 @@ export function AuthNotice({
 }) {
   const toneClass =
     tone === 'error'
-      ? 'border-red-200 bg-red-50 text-red-800'
+      ? 'bg-blush text-ink'
       : tone === 'success'
-        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-        : 'border-line bg-surface text-muted'
+        ? 'bg-sage text-accent-deep'
+        : 'bg-mist text-ink'
   return (
-    <div role={tone === 'error' ? 'alert' : 'status'} className={`border p-3 text-xs leading-5 ${toneClass}`}>
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-xl border border-line p-3 text-xs leading-5 ${toneClass}`}>
       {children}
     </div>
   )

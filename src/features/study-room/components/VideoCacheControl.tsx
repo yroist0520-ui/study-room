@@ -77,18 +77,20 @@ export function VideoCacheControl({ src, perspectiveLabel }: VideoCacheControlPr
     setCount(state.count)
   }
 
-  const buttonBase =
-    'inline-flex min-h-[40px] items-center gap-1.5 border px-3 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
+  const primaryButton =
+    'press inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-40'
+  const secondaryButton =
+    'press inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs text-ink/55 transition-colors hover:border-accent hover:bg-sage hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-30'
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Offline video</p>
+      <p className="text-xs font-medium text-ink/60">离线视频</p>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => void handleCache()}
           disabled={caching || cached}
-          className={`${buttonBase} border-white/20 text-white/70 hover:border-white/50 hover:text-white disabled:cursor-default disabled:opacity-40`}
+          className={primaryButton}
         >
           {caching ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -103,16 +105,16 @@ export function VideoCacheControl({ src, perspectiveLabel }: VideoCacheControlPr
           type="button"
           onClick={() => void handleClear()}
           disabled={count === 0}
-          className={`${buttonBase} border-white/15 text-white/45 hover:border-white/40 hover:text-white/80 disabled:cursor-default disabled:opacity-30`}
+          className={secondaryButton}
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           清除视频缓存
         </button>
       </div>
-      <p className="text-xs leading-5 text-white/40">
+      <p className="text-xs leading-5 text-ink/55">
         视频不会自动下载。点击「缓存场景」后该{perspectiveLabel}视频会保存到本机，离线时也能播放；最多保留 3 个，超出会自动移除最早的一个。
       </p>
-      {message && <p className="text-xs leading-5 text-white/70">{message}</p>}
+      {message && <p className="text-xs leading-5 text-ink/75">{message}</p>}
     </div>
   )
 }

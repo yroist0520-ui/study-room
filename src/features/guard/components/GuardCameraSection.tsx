@@ -27,7 +27,7 @@ export function GuardCameraSection() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-2 border border-line px-3 py-1.5 text-[11px] text-muted">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted">
           {active ? (
             <Camera className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           ) : (
@@ -36,7 +36,7 @@ export function GuardCameraSection() {
           授权状态：{permissionLabel[cameraPermission]}
         </span>
         {active && (
-          <span className="inline-flex items-center gap-2 border border-accent/50 px-3 py-1.5 text-[11px] text-accent">
+          <span className="inline-flex items-center gap-2 rounded-full bg-sage px-3 py-1.5 text-xs text-accent-deep">
             摄像头辅助已开启
           </span>
         )}
@@ -61,7 +61,7 @@ export function GuardCameraSection() {
           <button
             type="button"
             onClick={() => void disableCamera()}
-            className="min-h-[44px] border border-ink px-4 text-[11px] uppercase tracking-[0.16em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 text-sm text-ink transition-colors hover:border-accent hover:bg-sage press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             关闭摄像头辅助
           </button>
@@ -69,7 +69,7 @@ export function GuardCameraSection() {
           <button
             type="button"
             onClick={() => void enableCamera()}
-            className="min-h-[44px] border border-ink px-4 text-[11px] uppercase tracking-[0.16em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             开启摄像头辅助
           </button>
@@ -77,7 +77,7 @@ export function GuardCameraSection() {
         <button
           type="button"
           onClick={() => void refreshCameraPermission()}
-          className="min-h-[44px] border border-line px-4 text-[11px] uppercase tracking-[0.16em] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 text-sm text-ink transition-colors hover:border-accent hover:bg-sage press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           重新检查权限
         </button>

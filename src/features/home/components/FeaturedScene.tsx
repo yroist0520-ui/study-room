@@ -10,13 +10,13 @@ export function FeaturedScene({ scene }: { scene: Scene }) {
         alt={scene.name}
         eager
         sizes={FULL_SIZES}
-        className="aspect-[4/5] w-full border border-line sm:aspect-[16/10] lg:aspect-[16/8]"
+        className="aspect-[4/5] w-full rounded-2xl border border-line shadow-soft sm:aspect-[16/10] lg:aspect-[16/8]"
       />
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.2em] text-muted">
-        <span>{scene.sceneLabel ?? scene.name}</span>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+        <span className="font-medium text-ink">{scene.sceneLabel ?? scene.name}</span>
         <span className="flex items-center gap-3">
           <span>{scene.timeLabel ?? scene.category}</span>
-          <span className="border border-line px-2 py-0.5 text-accent">Demo</span>
+          <span className="rounded-full bg-sage px-2.5 py-0.5 text-accent-deep">示例</span>
         </span>
       </figcaption>
     </figure>

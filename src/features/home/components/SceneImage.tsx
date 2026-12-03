@@ -63,7 +63,7 @@ export function SceneImage({
           className="flex h-full w-full flex-col items-center justify-center border border-line bg-surface px-4 text-center"
         >
           <span className="font-editorial text-5xl leading-none text-ink/30">{alt.charAt(0)}</span>
-          <span className="mt-3 text-[10px] uppercase tracking-[0.22em] text-muted">Image unavailable</span>
+          <span className="mt-3 text-xs text-muted">图片暂时无法显示</span>
           <span className="mt-1 font-editorial text-lg italic text-muted">{alt}</span>
         </div>
       ) : (

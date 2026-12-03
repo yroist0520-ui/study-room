@@ -101,8 +101,8 @@ export function CompanionRenderer({ companion, config, action, editable }: Compa
         />
       </picture>
       {!hasActionAsset && (
-        <span className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.16em] text-white/50">
-          action fallback
+        <span className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] text-white/50">
+          动作素材缺失
         </span>
       )}
     </div>

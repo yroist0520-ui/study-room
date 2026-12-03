@@ -39,20 +39,20 @@ export function ExploreSceneCard({
 
   return (
     <article
-      className={`group relative focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-ink ${
+      className={`group relative focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent ${
         offsetClasses[index % offsetClasses.length]
       }`}
     >
       <Link
         to={`/scene/${scene.id}`}
-        className="block focus-visible:outline-none"
+        className="block overflow-hidden rounded-xl focus-visible:outline-none"
         aria-label={`查看场景详情：${scene.name}`}
       >
         <SceneImage
           src={scene.coverImage}
           alt={scene.name}
           sizes={CARD_SIZES}
-          className="w-full border border-line aspect-[4/5]"
+          className="w-full rounded-xl border border-line shadow-soft transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </Link>
 
@@ -63,10 +63,10 @@ export function ExploreSceneCard({
           onClick={() => onToggleFavorite(scene.id)}
           aria-pressed={favorited}
           aria-label={favorited ? `取消收藏 ${scene.name}` : `收藏 ${scene.name}`}
-          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center border border-line bg-paper/90 text-ink transition-colors hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="press absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 text-ink shadow-float transition-all hover:bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Heart
-            className={`h-4 w-4 ${favorited ? 'fill-ink text-ink' : 'text-muted'}`}
+            className={`h-4 w-4 transition-transform ${favorited ? 'scale-110 fill-blush text-[#c98f88]' : 'text-muted'}`}
             aria-hidden="true"
           />
         </button>
@@ -74,14 +74,14 @@ export function ExploreSceneCard({
 
       {/* 素材未就绪时明确提示，不使用假的可用状态。 */}
       {!hasMedia && (
-        <span className="absolute left-2 top-2 bg-surface/90 px-2 py-1 text-[9px] uppercase tracking-[0.16em] text-muted">
-          Preview only
+        <span className="absolute left-2 top-2 rounded-full bg-surface/90 px-2.5 py-1 text-[10px] text-muted">
+          仅预览
         </span>
       )}
 
       <div className="mt-3">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-accent">{scene.category}</p>
-        <h3 className="mt-1 font-editorial text-xl leading-tight text-ink sm:text-2xl">
+        <p className="text-xs font-medium text-accent-deep">{scene.category}</p>
+        <h3 className="mt-1 font-cn-serif text-lg leading-tight text-ink sm:text-xl">
           <Link
             to={`/scene/${scene.id}`}
             className="focus-visible:underline focus-visible:underline-offset-4"
@@ -97,16 +97,16 @@ export function ExploreSceneCard({
         {scene.tags.slice(0, 3).map((tag) => (
           <span
             key={tag}
-            className="border border-line px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-muted"
+            className="rounded-full bg-sage px-2.5 py-0.5 text-[11px] text-accent-deep"
           >
             {tag}
           </span>
         ))}
         <Link
           to={`/scene/${scene.id}`}
-          className="ml-auto inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink focus-visible:text-ink"
+          className="ml-auto inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-ink focus-visible:text-ink"
         >
-          Details
+          详情
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
         </Link>
       </div>
@@ -114,10 +114,10 @@ export function ExploreSceneCard({
       {/* 移动端两列时标题空间不足，进入按钮独占一行，避免标题被挤断。 */}
       <Link
         to={`/room/private?sceneId=${scene.id}`}
-        className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-ink px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:w-fit"
+        className="press mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-3 py-2.5 text-xs font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-fit sm:px-5"
       >
         <Play className="h-3 w-3" aria-hidden="true" />
-        Enter this space
+        进入这个空间
       </Link>
     </article>
   )

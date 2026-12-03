@@ -103,7 +103,7 @@ export function AuthCallbackPage() {
 
   if (status === 'checking') {
     return (
-      <AuthShell eyebrow="Account" title="Verifying…" subtitle="One moment.">
+      <AuthShell eyebrow="账号" title="正在验证…" subtitle="请稍候。">
         <p className="text-sm text-muted">正在验证链接，请稍候。</p>
       </AuthShell>
     )
@@ -111,7 +111,7 @@ export function AuthCallbackPage() {
 
   if (status === 'failed') {
     return (
-      <AuthShell eyebrow="Account" title="Link unavailable." subtitle="We could not verify this link.">
+      <AuthShell eyebrow="账号" title="链接无法使用。" subtitle="我们没能验证这个链接。">
         <AuthNotice tone="error">{message}</AuthNotice>
         <div className="mt-6 flex flex-wrap gap-4 text-xs">
           <Link to="/login" className="underline underline-offset-2 hover:text-ink">
@@ -127,14 +127,14 @@ export function AuthCallbackPage() {
 
   if (status === 'verified') {
     return (
-      <AuthShell eyebrow="Account" title="You're verified." subtitle="Welcome back.">
+      <AuthShell eyebrow="账号" title="验证完成。" subtitle="欢迎回来。">
         <AuthNotice tone="success">邮箱验证已完成，账号已就绪。</AuthNotice>
         <button
           type="button"
           onClick={() => navigate('/profile')}
-          className="mt-6 min-h-[48px] w-full border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="press mt-6 min-h-[48px] w-full rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Continue
+          继续
         </button>
       </AuthShell>
     )
@@ -143,9 +143,9 @@ export function AuthCallbackPage() {
   // 密码重置流程
   return (
     <AuthShell
-      eyebrow="Account"
-      title="Set a new password."
-      subtitle="Choose something you will remember."
+      eyebrow="账号"
+      title="设置新密码"
+      subtitle="选一个你能记住的密码。"
       footer={
         <Link to="/login" className="underline underline-offset-2 hover:text-ink">
           返回登录
@@ -167,7 +167,7 @@ export function AuthCallbackPage() {
         <form onSubmit={handlePasswordSubmit} className="space-y-4" noValidate>
           <AuthField
             id="new-password"
-            label="New password"
+            label="新密码"
             type="password"
             value={newPassword}
             onChange={setNewPassword}
@@ -177,7 +177,7 @@ export function AuthCallbackPage() {
           />
           <AuthField
             id="confirm-new-password"
-            label="Confirm password"
+            label="确认密码"
             type="password"
             value={confirmPassword}
             onChange={setConfirmPassword}
@@ -189,9 +189,9 @@ export function AuthCallbackPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[48px] w-full border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="press min-h-[48px] w-full rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {submitting ? 'Saving…' : 'Save new password'}
+            {submitting ? '保存中…' : '保存新密码'}
           </button>
           {isAuthenticated && (
             <p className="text-xs text-muted">当前已登录，重置完成后需要用新密码重新登录。</p>

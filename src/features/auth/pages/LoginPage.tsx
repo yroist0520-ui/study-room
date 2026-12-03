@@ -49,9 +49,9 @@ export function LoginPage() {
 
   return (
     <AuthShell
-      eyebrow="Account"
-      title="Sign in to your space."
-      subtitle="Keep your focus, wherever you go."
+      eyebrow="账号"
+      title="欢迎回来。"
+      subtitle="继续你的专注时光。"
       footer={
         <>
           还没有账号？
@@ -86,7 +86,7 @@ export function LoginPage() {
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         <AuthField
           id="login-email"
-          label="Email"
+          label="邮箱"
           type="email"
           value={email}
           onChange={setEmail}
@@ -97,7 +97,7 @@ export function LoginPage() {
         />
         <AuthField
           id="login-password"
-          label="Password"
+          label="密码"
           type="password"
           value={password}
           onChange={setPassword}
@@ -110,9 +110,9 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={!configured || submitting}
-          className="min-h-[48px] w-full border border-ink bg-ink px-5 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-transparent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="press min-h-[48px] w-full rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {submitting ? 'Signing in…' : 'Sign in'}
+          {submitting ? '登录中…' : '登录'}
         </button>
       </form>
 

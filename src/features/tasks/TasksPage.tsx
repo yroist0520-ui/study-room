@@ -7,6 +7,12 @@ import type { StudyTaskRecord } from '@/types'
 import { toDateKey } from '@/db/study'
 import { TaskEditor } from './components/TaskEditor'
 
+const priorityLabels: Record<StudyTaskRecord['priority'], string> = {
+  low: '低',
+  medium: '中',
+  high: '高',
+}
+
 export function TasksPage() {
   const scopeId = useUserStore((state) => state.scopeId)
   const queryClient = useQueryClient()
@@ -46,11 +52,11 @@ export function TasksPage() {
   const completed = allTasks.filter((task) => task.status === 'completed')
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="mx-auto w-full max-w-5xl fade-in">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-accent">Study tools</p>
-          <h1 className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl">Study tasks</h1>
+          <p className="text-xs text-accent">学习工具</p>
+          <h1 className="mt-3 font-cn-serif text-5xl leading-none text-ink sm:text-6xl">学习任务</h1>
           <p className="mt-4 text-sm text-muted">
             今日 {todayTasks.length} · 待完成 {pending.length} · 已完成 {completed.length} · 共 {allTasks.length}
           </p>
@@ -58,9 +64,9 @@ export function TasksPage() {
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="min-h-[44px] border border-ink px-5 text-[11px] uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          New task
+          新建任务
         </button>
       </div>
 
@@ -80,19 +86,19 @@ export function TasksPage() {
       {isPending ? (
         <p className="mt-10 text-sm text-muted">正在读取本地任务…</p>
       ) : allTasks.length === 0 ? (
-        <div className="mt-10 max-w-xl border border-line bg-card p-8 sm:p-10">
-          <p className="font-editorial text-4xl italic text-ink">Start with one small task.</p>
-          <p className="mt-3 font-cn-serif text-sm text-muted">任务只保存在这台设备的浏览器中，不会伪造示例数据。</p>
+        <div className="mt-10 max-w-xl rounded-2xl border border-line bg-card p-8 shadow-soft sm:p-10">
+          <p className="font-cn-serif text-3xl text-ink">从一件小事开始吧。</p>
+          <p className="mt-3 text-sm text-muted">任务只保存在这台设备的浏览器里，新建一个，给今天定个小目标吧。</p>
         </div>
       ) : (
         <div className="mt-10 space-y-10">
           {[
-            { title: 'Today', items: todayTasks },
-            { title: 'Pending', items: pending },
-            { title: 'Completed', items: completed },
+            { title: '今天', items: todayTasks },
+            { title: '待完成', items: pending },
+            { title: '已完成', items: completed },
           ].map((group) => (
             <section key={group.title} aria-labelledby={`task-group-${group.title}`}>
-              <h2 id={`task-group-${group.title}`} className="border-b border-line pb-3 text-[10px] uppercase tracking-[0.22em] text-muted">
+              <h2 id={`task-group-${group.title}`} className="border-b border-line pb-3 text-xs text-muted">
                 {group.title} · {group.items.length}
               </h2>
               <ul className="mt-3 divide-y divide-line">
@@ -107,8 +113,8 @@ export function TasksPage() {
                           status: task.status === 'completed' ? 'todo' : 'completed',
                         })
                       }
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center border ${
-                        task.status === 'completed' ? 'border-ink bg-ink text-paper' : 'border-line'
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                        task.status === 'completed' ? 'border-accent-deep bg-accent-deep text-white' : 'border-line hover:border-accent'
                       }`}
                     >
                       {task.status === 'completed' ? '✓' : ''}
@@ -117,12 +123,12 @@ export function TasksPage() {
                       <p className={`text-sm ${task.status === 'completed' ? 'text-muted line-through' : 'text-ink'}`}>{task.title}</p>
                       {task.description && <p className="mt-1 text-xs text-muted">{task.description}</p>}
                     </div>
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-muted">{task.priority}</span>
-                    <span className="text-[10px] text-muted">{task.estimatedMinutes} min</span>
-                    <button type="button" onClick={() => setEditing(task)} className="min-h-[40px] px-3 text-xs text-muted hover:text-ink">
+                    <span className="rounded-full bg-sage px-2.5 py-0.5 text-[11px] text-accent-deep">{priorityLabels[task.priority]}</span>
+                    <span className="text-xs text-muted">{task.estimatedMinutes} 分钟</span>
+                    <button type="button" onClick={() => setEditing(task)} className="min-h-[40px] rounded-full px-3 text-xs text-muted transition-colors hover:text-ink">
                       编辑
                     </button>
-                    <button type="button" onClick={() => deleteMutation.mutate(task.id)} className="min-h-[40px] px-3 text-xs text-muted hover:text-ink">
+                    <button type="button" onClick={() => deleteMutation.mutate(task.id)} className="min-h-[40px] rounded-full px-3 text-xs text-muted transition-colors hover:text-ink">
                       删除
                     </button>
                   </li>

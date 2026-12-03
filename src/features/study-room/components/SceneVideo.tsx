@@ -16,7 +16,7 @@ interface SceneVideoProps {
  * - 播放失败回退到静态封面；
  * - 卸载时释放媒体资源。
  *
- * 视频缓存入口放在「Room settings → Offline video」中：
+ * 视频缓存入口放在「房间设置 → 离线视频」中：
  * 这里的按钮会与顶部栏、底部控制栏的悬浮控件互相遮挡，
  * 放进设置面板既不会挡住场景，也不会误触。
  */
@@ -87,9 +87,9 @@ export function SceneVideo({ src, poster, label, active, soundEnabled }: SceneVi
             video.muted = !soundEnabled
             void video.play().then(() => setBlocked(false)).catch(() => setBlocked(true))
           }}
-          className="absolute bottom-28 left-1/2 -translate-x-1/2 border border-white/40 bg-black/40 px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] text-white"
+          className="press absolute bottom-28 left-1/2 -translate-x-1/2 rounded-full border border-white/40 bg-black/45 px-5 py-2.5 text-sm text-white backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          Play scene
+          播放场景
         </button>
       )}
     </div>

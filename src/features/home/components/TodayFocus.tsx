@@ -10,12 +10,12 @@ interface MetricProps {
 
 function Metric({ value, unit, label }: MetricProps) {
   return (
-    <div className="border-t border-line pt-4">
-      <p className="font-editorial text-5xl leading-none text-ink sm:text-6xl">
+    <div className="rounded-xl border border-line bg-card p-5 shadow-soft">
+      <p className="font-editorial text-4xl leading-none text-ink sm:text-5xl">
         {value}
-        <span className="ml-2 font-ui text-xs uppercase tracking-[0.18em] text-muted">{unit}</span>
+        {unit && <span className="ml-1.5 font-ui text-xs text-muted">{unit}</span>}
       </p>
-      <p className="mt-3 text-[10px] uppercase tracking-[0.2em] text-muted">{label}</p>
+      <p className="mt-3 text-xs text-muted">{label}</p>
     </div>
   )
 }
@@ -28,55 +28,53 @@ export function TodayFocus() {
     <section aria-labelledby="focus-title" className="mt-24 sm:mt-32">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="border-b border-line pb-5">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-accent">03 / Focus</p>
-          <h2 id="focus-title" className="mt-3 font-editorial text-5xl leading-none text-ink sm:text-6xl lg:text-7xl">
-            Your focus today.
+          <p className="text-xs font-medium text-accent-deep">03 / 专注</p>
+          <h2 id="focus-title" className="mt-3 font-cn-serif text-4xl leading-tight text-ink sm:text-5xl">
+            今天的专注
           </h2>
         </div>
 
         <div className="mt-8 min-h-[190px]">
           {isPending ? (
             <div className="flex items-center gap-3 text-sm text-muted" role="status" aria-live="polite">
-              <span className="h-1.5 w-1.5 animate-pulse bg-accent" />
-              Reading your local data…
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+              正在读取本地数据…
             </div>
           ) : isError || !data ? (
-            <p className="text-sm text-muted">Today&apos;s data could not be read from this browser.</p>
+            <p className="text-sm text-muted">暂时无法从这个浏览器读取今天的数据。</p>
           ) : !data.hasActivity ? (
-            <div className="max-w-xl border border-line bg-paper p-8 sm:p-10">
-              <p className="font-editorial text-4xl italic leading-tight text-ink sm:text-5xl">
-                Your journey starts here.
+            <div className="max-w-xl rounded-2xl border border-line bg-card p-8 shadow-soft sm:p-10">
+              <p className="font-cn-serif text-3xl leading-tight text-ink sm:text-4xl">
+                从这一刻开始吧。
               </p>
-              <p className="mt-3 font-cn-serif text-sm text-muted">每一次专注，都会留在这里。</p>
+              <p className="mt-3 text-sm text-muted">每一次专注，都会留在这里。</p>
               <Link
                 to="/room/private"
-                className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-[11px] uppercase tracking-[0.2em] text-ink transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="press mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white shadow-soft transition-colors hover:bg-accent-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                Start a focus session
+                开始一次专注
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Metric
-                value={data.focusSeconds > 0 && data.focusMinutes === 0 ? `${data.focusSeconds}s` : String(data.focusMinutes)}
-                unit={data.focusSeconds > 0 && data.focusMinutes === 0 ? '' : 'min'}
-                label="Focus time"
+                value={data.focusSeconds > 0 && data.focusMinutes === 0 ? String(data.focusSeconds) : String(data.focusMinutes)}
+                unit={data.focusSeconds > 0 && data.focusMinutes === 0 ? '秒' : '分钟'}
+                label="专注时长"
               />
-              <Metric value={String(data.sessionsCompleted)} unit="done" label="Focus sessions" />
-              <Metric value={`${data.tasksCompleted}/${data.tasksTotal}`} unit="tasks" label="Tasks completed" />
+              <Metric value={String(data.sessionsCompleted)} unit="次" label="完成专注次数" />
+              <Metric value={`${data.tasksCompleted}/${data.tasksTotal}`} unit="项" label="完成任务" />
             </div>
           )}
           {data && data.hasActivity && (
             <p className="mt-6 text-xs text-muted">
-              Daily goal · {data.goalMinutes} min · {Math.min(100, Math.round((data.focusMinutes / data.goalMinutes) * 100))}%
+              今日目标 · {data.goalMinutes} 分钟 · 已完成 {Math.min(100, Math.round((data.focusMinutes / data.goalMinutes) * 100))}%
             </p>
           )}
         </div>
 
-        <p className="mt-8 text-[10px] uppercase tracking-[0.2em] text-muted">
-          From this browser only · no account required
-        </p>
+        <p className="mt-8 text-xs text-muted">仅保存在当前浏览器 · 无需登录</p>
       </div>
     </section>
   )

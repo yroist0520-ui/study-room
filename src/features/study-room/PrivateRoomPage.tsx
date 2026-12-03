@@ -35,9 +35,9 @@ export function PrivateRoomPage() {
   }, [scopeId, scene, navigate])
 
   if (!scene) {
-    return <RoomErrorState title="Scene not found" message="sceneId 无法匹配任何场景，请返回场景列表重新选择。" />
+    return <RoomErrorState title="没有找到这个场景" message="sceneId 无法匹配任何场景，请返回场景列表重新选择。" />
   }
-  if (error) return <RoomErrorState title="Could not create room" message={error} />
+  if (error) return <RoomErrorState title="房间创建失败" message={error} />
 
-  return <RoomLoadingState label="Creating your private room…" />
+  return <RoomLoadingState label="正在为你准备房间…" />
 }
