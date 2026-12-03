@@ -1,1 +1,0 @@
-import{u as o}from"./query-1p93b0n0.js";import{u as r}from"./index-C02jXbEc.js";import{a as u,b as a}from"./study-BKsE9SIC.js";function i(){const e=r(s=>s.scopeId);return o({queryKey:["tasks",e],queryFn:()=>u(e),enabled:!!e})}function p(e){const s=r(t=>t.scopeId);return o({queryKey:["history",s,e??"all"],queryFn:()=>a(s,e),enabled:!!s})}export{p as a,i as u};

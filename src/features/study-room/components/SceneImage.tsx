@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { buildSceneSrcSet, hasSceneVariant } from '@/utils/media'
-import { sceneVariants } from '@/generated/mediaVariants'
+import { buildSceneSrcSet, getSceneVariantSize, hasSceneVariant } from '@/utils/media'
 import { MediaFallback } from './MediaFallback'
 
 interface SceneImageProps {
@@ -21,7 +20,7 @@ export function SceneImage({ src, alt }: SceneImageProps) {
     setStatus('loading')
   }, [src])
 
-  const variant = sceneVariants[src]
+  const variant = getSceneVariantSize(src)
   const srcSet = hasSceneVariant(src) ? buildSceneSrcSet(src) : undefined
 
   return (
@@ -50,8 +49,8 @@ export function SceneImage({ src, alt }: SceneImageProps) {
             <img
               src={src}
               alt={alt}
-              width={variant?.fullWidth}
-              height={variant?.fullHeight}
+              width={variant?.width}
+              height={variant?.height}
               decoding="async"
               onLoad={() => setStatus('loaded')}
               onError={() => setStatus('error')}

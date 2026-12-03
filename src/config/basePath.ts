@@ -30,5 +30,12 @@ export function withBase(path: string): string {
   return `${BASE_PATH}${clean}`
 }
 
+/** 去掉部署基路径，还原成数据中心使用的规范路径。 */
+export function stripBase(path: string): string {
+  if (BASE_PATH === '/') return path
+  if (path.startsWith(BASE_PATH)) return `/${path.slice(BASE_PATH.length)}`
+  return path
+}
+
 /** React Router 的 basename。根目录时传 `undefined`，避免生成多余的斜杠。 */
 export const ROUTER_BASENAME = BASE_PATH === '/' ? undefined : BASE_PATH.replace(/\/$/, '')
