@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ambienceTracks } from '@/services/audio/assets'
 import { useAmbienceStore } from '@/stores'
 
@@ -8,6 +9,13 @@ export function AmbienceSelector() {
   const select = useAmbienceStore((state) => state.select)
   const toggle = useAmbienceStore((state) => state.toggle)
   const setVolume = useAmbienceStore((state) => state.setVolume)
+
+  // 首次打开面板时默认选中第一首，避免「播放」按钮因未选择而一直处于禁用态。
+  useEffect(() => {
+    if (!selectedId && ambienceTracks.length > 0) {
+      select(ambienceTracks[0]!.id)
+    }
+  }, [selectedId, select])
 
   return (
     <div className="space-y-4">

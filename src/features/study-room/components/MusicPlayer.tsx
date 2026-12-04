@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { musicTracks } from '@/services/audio/assets'
 import { useMusicStore } from '@/stores'
 
@@ -10,6 +11,13 @@ export function MusicPlayer() {
   const next = useMusicStore((state) => state.next)
   const previous = useMusicStore((state) => state.previous)
   const setVolume = useMusicStore((state) => state.setVolume)
+
+  // 首次打开面板时默认选中第一首，避免「播放」按钮因未选择而一直处于禁用态。
+  useEffect(() => {
+    if (!selectedId && musicTracks.length > 0) {
+      select(musicTracks[0]!.id)
+    }
+  }, [selectedId, select])
 
   const current = musicTracks.find((track) => track.id === selectedId)
 

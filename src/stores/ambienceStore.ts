@@ -45,9 +45,11 @@ export const useAmbienceStore = create<AmbienceState>((set, get) => ({
 
   select: (id) => {
     const track = findTrack(ambienceTracks, id)
+    // 记住切换前的播放意图：若原本在播，切换后要自动续播；
+    // 若原本没播，切换后也只停留在「已选中」，由用户点击播放。
     const wasPlaying = get().playing
     audioManager.setAmbience(track, get().volume)
-    set({ selectedId: id, playing: false })
+    set({ selectedId: id, playing: wasPlaying && Boolean(track) })
     persist({ ambienceId: id })
     if (wasPlaying && track) {
       void audioManager.playAmbience().then((ok) => set({ playing: ok }))

@@ -18,8 +18,48 @@ export interface SceneVariant {
 }
 
 export const sceneVariants: Record<string, SceneVariant> = {
+  "/scenes/classroom-first-person.jpg": {
+    "webp": "/media/scenes/classroom-first-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1333
+  },
+  "/scenes/classroom-third-person.jpg": {
+    "webp": "/media/scenes/classroom-third-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 2000
+  },
   "/scenes/classroom.jpg": {
     "webp": "/media/scenes/classroom.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1333
+  },
+  "/scenes/coffee-house-first-person.jpg": {
+    "webp": "/media/scenes/coffee-house-first-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1332
+  },
+  "/scenes/coffee-house-third-person.jpg": {
+    "webp": "/media/scenes/coffee-house-third-person.webp",
     "widths": [
       600,
       900,
@@ -36,17 +76,35 @@ export const sceneVariants: Record<string, SceneVariant> = {
       1600
     ],
     "fullWidth": 2000,
-    "fullHeight": 1333
+    "fullHeight": 1335
   },
-  "/scenes/forest-cabin.jpg": {
-    "webp": "/media/scenes/forest-cabin.webp",
+  "/scenes/forest-cabin-first-person.jpg": {
+    "webp": "/media/scenes/forest-cabin-first-person.webp",
     "widths": [
       600,
       900,
       1600
     ],
     "fullWidth": 2000,
-    "fullHeight": 1333
+    "fullHeight": 1800
+  },
+  "/scenes/forest-cabin-third-person.jpg": {
+    "webp": "/media/scenes/forest-cabin-third-person.webp",
+    "widths": [
+      600,
+      900
+    ],
+    "fullWidth": 1333,
+    "fullHeight": 2000
+  },
+  "/scenes/forest-cabin.jpg": {
+    "webp": "/media/scenes/forest-cabin.webp",
+    "widths": [
+      600,
+      900
+    ],
+    "fullWidth": 1333,
+    "fullHeight": 2000
   },
   "/scenes/hero-library.jpg": {
     "webp": "/media/scenes/hero-library.webp",
@@ -65,17 +123,38 @@ export const sceneVariants: Record<string, SceneVariant> = {
       900,
       1600
     ],
-    "fullWidth": 1619,
-    "fullHeight": 2000
+    "fullWidth": 2000,
+    "fullHeight": 1334
   },
   "/scenes/library-third-person.jpg": {
     "webp": "/media/scenes/library-third-person.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1500,
+    "fullWidth": 2000,
     "fullHeight": 2000
+  },
+  "/scenes/night-study-first-person.jpg": {
+    "webp": "/media/scenes/night-study-first-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 2000
+  },
+  "/scenes/night-study-third-person.jpg": {
+    "webp": "/media/scenes/night-study-third-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1334
   },
   "/scenes/night-study.jpg": {
     "webp": "/media/scenes/night-study.webp",
@@ -87,6 +166,26 @@ export const sceneVariants: Record<string, SceneVariant> = {
     "fullWidth": 2000,
     "fullHeight": 2000
   },
+  "/scenes/rainy-window-first-person.jpg": {
+    "webp": "/media/scenes/rainy-window-first-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1332
+  },
+  "/scenes/rainy-window-third-person.jpg": {
+    "webp": "/media/scenes/rainy-window-third-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 1333
+  },
   "/scenes/rainy-window.jpg": {
     "webp": "/media/scenes/rainy-window.webp",
     "widths": [
@@ -95,7 +194,26 @@ export const sceneVariants: Record<string, SceneVariant> = {
       1600
     ],
     "fullWidth": 2000,
-    "fullHeight": 1332
+    "fullHeight": 1333
+  },
+  "/scenes/university-library-first-person.jpg": {
+    "webp": "/media/scenes/university-library-first-person.webp",
+    "widths": [
+      600,
+      900,
+      1600
+    ],
+    "fullWidth": 2000,
+    "fullHeight": 2000
+  },
+  "/scenes/university-library-third-person.jpg": {
+    "webp": "/media/scenes/university-library-third-person.webp",
+    "widths": [
+      600,
+      900
+    ],
+    "fullWidth": 1500,
+    "fullHeight": 2000
   },
   "/scenes/university-library.jpg": {
     "webp": "/media/scenes/university-library.webp",
@@ -105,6 +223,6 @@ export const sceneVariants: Record<string, SceneVariant> = {
       1600
     ],
     "fullWidth": 2000,
-    "fullHeight": 2000
+    "fullHeight": 1500
   }
 }
