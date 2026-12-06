@@ -21,52 +21,41 @@ export const sceneVariants: Record<string, SceneVariant> = {
   "/scenes/classroom-first-person.jpg": {
     "webp": "/media/scenes/classroom-first-person.webp",
     "widths": [
-      600,
-      900,
-      1600
+      600
     ],
-    "fullWidth": 2000,
-    "fullHeight": 1333
+    "fullWidth": 720,
+    "fullHeight": 420
   },
   "/scenes/classroom-third-person.jpg": {
     "webp": "/media/scenes/classroom-third-person.webp",
     "widths": [
-      600,
-      900,
-      1600
+      600
     ],
-    "fullWidth": 2000,
-    "fullHeight": 2000
+    "fullWidth": 800,
+    "fullHeight": 533
   },
   "/scenes/classroom.jpg": {
     "webp": "/media/scenes/classroom.webp",
     "widths": [
-      600,
-      900,
-      1600
+      600
     ],
-    "fullWidth": 2000,
-    "fullHeight": 1333
+    "fullWidth": 800,
+    "fullHeight": 533
   },
   "/scenes/coffee-house-first-person.jpg": {
     "webp": "/media/scenes/coffee-house-first-person.webp",
-    "widths": [
-      600,
-      900,
-      1600
-    ],
-    "fullWidth": 2000,
-    "fullHeight": 1332
+    "widths": [],
+    "fullWidth": 600,
+    "fullHeight": 800
   },
   "/scenes/coffee-house-third-person.jpg": {
     "webp": "/media/scenes/coffee-house-third-person.webp",
     "widths": [
       600,
-      900,
-      1600
+      900
     ],
-    "fullWidth": 2000,
-    "fullHeight": 1333
+    "fullWidth": 1100,
+    "fullHeight": 1100
   },
   "/scenes/coffee-house.jpg": {
     "webp": "/media/scenes/coffee-house.webp",
@@ -173,8 +162,8 @@ export const sceneVariants: Record<string, SceneVariant> = {
       900,
       1600
     ],
-    "fullWidth": 2000,
-    "fullHeight": 1332
+    "fullWidth": 3000,
+    "fullHeight": 2000
   },
   "/scenes/rainy-window-third-person.jpg": {
     "webp": "/media/scenes/rainy-window-third-person.webp",
