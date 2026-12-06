@@ -139,11 +139,10 @@ export const sceneVariants: Record<string, SceneVariant> = {
     "webp": "/media/scenes/night-study-third-person.webp",
     "widths": [
       600,
-      900,
-      1600
+      900
     ],
-    "fullWidth": 2000,
-    "fullHeight": 1334
+    "fullWidth": 1200,
+    "fullHeight": 1482
   },
   "/scenes/night-study.jpg": {
     "webp": "/media/scenes/night-study.webp",

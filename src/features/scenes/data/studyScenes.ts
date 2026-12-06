@@ -175,7 +175,7 @@ export const studyScenes: StudyScene[] = [
     description: '当所有人都睡了，一页一页，慢慢读下去。',
     imageUrl: withBase('/scenes/night-study.jpg'),
     coverImage: withBase('/scenes/night-study.jpg'),
-    // 第一视角：坐在写字台前，台灯与摊开的书；第三视角：看整间亮着灯的书房。
+    // 第一视角：暖光灯笼座舱里，桌上茶杯与窗外湖景；第三视角：窗前书桌、书本与城市天际线。
     firstPersonImage: withBase('/scenes/night-study-first-person.jpg'),
     thirdPersonImage: withBase('/scenes/night-study-third-person.jpg'),
     firstPerson: {
