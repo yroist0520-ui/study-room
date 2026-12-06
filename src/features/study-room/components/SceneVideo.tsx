@@ -76,7 +76,7 @@ export function SceneVideo({ src, poster, label, active, soundEnabled }: SceneVi
         preload="metadata"
         aria-label={label}
         onError={() => setFailed(true)}
-        className="h-full w-full object-contain"
+        className="h-full w-full object-cover"
       />
       {blocked && (
         <button

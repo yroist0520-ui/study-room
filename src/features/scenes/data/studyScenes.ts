@@ -45,7 +45,7 @@ export const studyScenes: StudyScene[] = [
     description: '现代校园里的阅览空间，窗外是另一种日常。',
     imageUrl: withBase('/scenes/university-library.jpg'),
     coverImage: withBase('/scenes/university-library.jpg'),
-    // 第一视角：坐在靠窗座位伏案；第三视角：从远处看整层阅览区。
+    // 第一视角：坐在窗边座位手持书翻阅；第三视角：从远处看阅览区里伏案的人。
     firstPersonImage: withBase('/scenes/university-library-first-person.jpg'),
     thirdPersonImage: withBase('/scenes/university-library-third-person.jpg'),
     firstPerson: {

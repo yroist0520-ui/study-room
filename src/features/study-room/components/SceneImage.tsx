@@ -8,9 +8,9 @@ interface SceneImageProps {
 }
 
 /**
- * 自习室内的静态场景图：object-contain 保留原始构图，不拉伸、不强制裁剪。
+ * 自习室内的静态场景图：object-cover 铺满整个画面，不保留黑边。
  *
- * 与首页的 SceneImage 不同，这里不裁剪，因此使用原始尺寸而非裁剪尺寸；
+ * 与首页的 SceneImage 不同，这里按视口裁剪填充，
  * 同时保留 WebP 变体，移动端同样受益。
  */
 export function SceneImage({ src, alt }: SceneImageProps) {
@@ -28,38 +28,23 @@ export function SceneImage({ src, alt }: SceneImageProps) {
       {status === 'error' ? (
         <MediaFallback label={alt} detail="图片加载失败，已保留此备用状态。" />
       ) : (
-        <>
-          {/* 同图低透明度模糊底衬：填充竖屏留白，主图仍保持原始构图与清晰度 */}
-          <picture>
-            {srcSet && (
-              <source type="image/webp" srcSet={srcSet} sizes="100vw" />
-            )}
-            <img
-              src={src}
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
-            />
-          </picture>
-          <picture>
-            {srcSet && (
-              <source type="image/webp" srcSet={srcSet} sizes="100vw" />
-            )}
-            <img
-              src={src}
-              alt={alt}
-              width={variant?.width}
-              height={variant?.height}
-              decoding="async"
-              onLoad={() => setStatus('loaded')}
-              onError={() => setStatus('error')}
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
-                status === 'loaded' ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          </picture>
-        </>
+        <picture>
+          {srcSet && (
+            <source type="image/webp" srcSet={srcSet} sizes="100vw" />
+          )}
+          <img
+            src={src}
+            alt={alt}
+            width={variant?.width}
+            height={variant?.height}
+            decoding="async"
+            onLoad={() => setStatus('loaded')}
+            onError={() => setStatus('error')}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+              status === 'loaded' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </picture>
       )}
       {status === 'loading' && (
         <p className="absolute inset-0 flex items-center justify-center text-xs text-white/60">

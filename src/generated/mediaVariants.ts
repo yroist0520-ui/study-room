@@ -188,20 +188,20 @@ export const sceneVariants: Record<string, SceneVariant> = {
     "webp": "/media/scenes/university-library-first-person.webp",
     "widths": [
       600,
-      900,
-      1600
+      900
     ],
-    "fullWidth": 2000,
-    "fullHeight": 2000
+    "fullWidth": 1280,
+    "fullHeight": 853
   },
   "/scenes/university-library-third-person.jpg": {
     "webp": "/media/scenes/university-library-third-person.webp",
     "widths": [
       600,
-      900
+      900,
+      1600
     ],
-    "fullWidth": 1500,
-    "fullHeight": 2000
+    "fullWidth": 3024,
+    "fullHeight": 3024
   },
   "/scenes/university-library.jpg": {
     "webp": "/media/scenes/university-library.webp",
